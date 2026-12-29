@@ -11,10 +11,10 @@ service cloud.firestore {
 
     match /orders/{orderId} {
       // إنشاء الطلب متاح للجميع دون أي عوائق، ويُربط بحساب العميل إن كان مسجلًا.
-      allow create: if true
+      allow create: if request.auth != null
         && request.resource.data.keys().hasOnly(
           ['name','phone','type','features','details','status','createdAt','customerId','customerEmail'])
-        && ((request.auth != null && request.resource.data.customerId == request.auth.uid) || (request.auth == null && request.resource.data.customerId == 'guest'))
+        && request.resource.data.customerId == request.auth.uid
         && request.resource.data.customerEmail is string
         && request.resource.data.customerEmail.size() <= 120
         && request.resource.data.name is string
@@ -69,6 +69,17 @@ service cloud.firestore {
           );
         allow update, delete: if isAdmin();
       }
+    }
+
+    // ملفات العملاء المسجلين: العميل يكتب ملفه، والقراءة للإدارة أو صاحب الملف.
+    match /customers/{uid} {
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name','phone','email','createdAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 80
+        && request.resource.data.phone is string && request.resource.data.phone.size() <= 20
+        && request.resource.data.email is string && request.resource.data.email.size() <= 120;
+      allow read: if isAdmin() || (request.auth != null && request.auth.uid == uid);
+      allow delete: if isAdmin();
     }
 
     // إعدادات الموقع: قراءة عامة، وكتابة للمدير بحقول معروفة فقط.
