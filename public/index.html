@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مشروعك | نبني موقعك وكل ما يحتاجه مشروعك الرقمي</title>
+<meta name="description" content="مشروعك يصمم ويبني مواقع المطاعم والمتاجر الإلكترونية وواجهات مشاريع التخرج بتصميم فخم وتجربة مبهرة. السعر حسب المميزات.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05050f;--bg2:#0a0a1e;--ink:#f4f4fb;--muted:#a5a8c3;--blue:#3b82f6;--violet:#8b5cf6;--pink:#ec4899;--cyan:#22d3ee;--gold:#f5c451;--glass:rgba(255,255,255,.045);--line:rgba(255,255,255,.09);--green:#22c55e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;overflow-x:hidden}
+::selection{background:var(--violet);color:#fff}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.logo{font-family:"Cairo",sans-serif}
+#progress{position:fixed;top:0;right:0;height:3px;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue),var(--violet),var(--pink));z-index:100;box-shadow:0 0 14px var(--violet)}
+.aurora{position:fixed;inset:0;z-index:-2;overflow:hidden;background:radial-gradient(1100px 600px at 85% -10%,rgba(139,92,246,.28),transparent 60%),radial-gradient(900px 550px at 8% 12%,rgba(59,130,246,.22),transparent 60%),radial-gradient(800px 500px at 50% 115%,rgba(236,72,153,.14),transparent 60%),var(--bg)}
+.aurora::before,.aurora::after{content:"";position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(90px);opacity:.5;animation:drift 22s ease-in-out infinite alternate}
+.aurora::before{background:radial-gradient(circle,rgba(139,92,246,.55),transparent 65%);top:-22vmax;left:-14vmax}
+.aurora::after{background:radial-gradient(circle,rgba(34,211,238,.4),transparent 65%);bottom:-26vmax;right:-14vmax;animation-delay:-9s}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(9vmax,6vmax) scale(1.18)}}
+.grid-bg{position:fixed;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%)}
+.topbar{background:linear-gradient(90deg,var(--blue),var(--violet),var(--pink));color:#fff;text-align:center;padding:.5rem 1rem;font-weight:700;display:none;position:relative;z-index:30}
+header{position:sticky;top:0;z-index:50;background:rgba(5,5,15,.66);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:.85rem 1.2rem;gap:1rem;flex-wrap:wrap}
+.logo{font-size:2rem;font-weight:900;line-height:1;background:linear-gradient(90deg,#fff,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.5px}
+.logo-wrap{display:flex;align-items:center;gap:.8rem}.logo-wrap img{width:54px;height:54px;object-fit:contain;filter:drop-shadow(0 8px 22px rgba(99,102,241,.55));animation:floaty 6s ease-in-out infinite}.logo small{display:block;font-size:.62rem;font-weight:700;letter-spacing:4px;color:var(--muted);-webkit-text-fill-color:var(--muted)}
+.nav nav{display:flex;gap:1.5rem;flex-wrap:wrap}
+.nav nav a{color:var(--muted);font-weight:600;position:relative;padding:.2rem 0;transition:color .25s}
+.nav nav a::after{content:"";position:absolute;bottom:0;right:0;width:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .3s}
+.nav nav a:hover{color:#fff}.nav nav a:hover::after{width:100%}
+.btn{display:inline-flex;align-items:center;gap:.5rem;background:linear-gradient(120deg,var(--blue),var(--violet) 55%,var(--pink));background-size:180% 180%;color:#fff!important;padding:.85rem 2rem;border-radius:999px;font-weight:800;border:0;cursor:pointer;font-size:1.02rem;font-family:inherit;box-shadow:0 10px 34px rgba(139,92,246,.45),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .25s,box-shadow .25s,background-position .5s}
+.btn:hover{transform:translateY(-3px) scale(1.02);background-position:100% 50%;box-shadow:0 18px 44px rgba(139,92,246,.6),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn:active{transform:translateY(0) scale(.99)}
+.btn.alt{background:var(--glass);border:1px solid var(--line);box-shadow:none;backdrop-filter:blur(8px)}
+.btn.alt:hover{border-color:rgba(139,92,246,.7);box-shadow:0 12px 34px rgba(59,130,246,.25)}
+.btn.wa{background:linear-gradient(120deg,#16a34a,#22c55e);box-shadow:0 10px 30px rgba(34,197,94,.35)}
+.hero{max-width:1180px;margin:auto;padding:5.5rem 1.2rem 3rem;text-align:center;position:relative}
+.pill{display:inline-flex;align-items:center;gap:.55rem;background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:.4rem 1.2rem;font-weight:700;color:#d8dbf5;backdrop-filter:blur(8px);animation:rise .9s ease both}
+.pill .dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.hero h1{font-size:clamp(2.6rem,7.5vw,5.2rem);font-weight:900;line-height:1.32;margin:1.6rem 0 1.1rem;animation:rise .9s .12s ease both}
+.hero h1 .grad{background:linear-gradient(90deg,var(--cyan),var(--blue),var(--violet),var(--pink),var(--cyan));background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:220% center}}
+.hero p{color:var(--muted);font-size:clamp(1.05rem,2.4vw,1.3rem);max-width:720px;margin:0 auto 2.2rem;animation:rise .9s .24s ease both}
+.hero .cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:rise .9s .36s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.stats{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:3.2rem;animation:rise .9s .5s ease both}
+.stat{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:1rem 1.7rem;min-width:150px;backdrop-filter:blur(10px)}
+.stat b{font-family:"Cairo";font-size:1.9rem;font-weight:900;background:linear-gradient(90deg,#fff,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{display:block;color:var(--muted);font-size:.92rem;font-weight:600}
+.browser{max-width:920px;margin:4rem auto 0;background:rgba(13,13,32,.82);border:1px solid var(--line);border-radius:24px;box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 0 1px rgba(139,92,246,.15),0 0 90px rgba(139,92,246,.22);overflow:hidden;text-align:right;animation:floaty 7s ease-in-out infinite;backdrop-filter:blur(12px)}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.browser .bar{display:flex;align-items:center;gap:.5rem;padding:.8rem 1.1rem;border-bottom:1px solid var(--line);background:rgba(255,255,255,.03)}
+.browser .bar i{width:12px;height:12px;border-radius:50%}
+.browser .bar .url{margin-inline-start:.8rem;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:.12rem 1.1rem;color:var(--muted);font-size:.85rem;direction:ltr}
+.browser .body{padding:1.6rem;display:grid;grid-template-columns:1.15fr .85fr;gap:1.4rem}
+.browser h3{font-size:1.55rem;font-weight:900;line-height:1.5}
+.browser h3 span{background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.browser .body p{color:var(--muted);font-size:.98rem;margin:.5rem 0 1rem}
+.mini-btn{display:inline-block;background:linear-gradient(120deg,var(--blue),var(--violet));color:#fff;padding:.45rem 1.4rem;border-radius:999px;font-weight:800;font-size:.92rem}
+.dash{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:18px;padding:1.1rem}
+.dash .row{display:flex;justify-content:space-between;color:var(--muted);font-size:.88rem;font-weight:600}
+.dash .row b{color:#fff}
+.bars{display:flex;align-items:flex-end;gap:7px;height:92px;margin-top:.9rem;direction:ltr}
+.bars i{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--cyan),var(--violet));animation:grow 2.4s ease-in-out infinite alternate;transform-origin:bottom}
+@keyframes grow{from{transform:scaleY(.72)}to{transform:scaleY(1)}}
+.marquee{margin-top:4.5rem;border-block:1px solid var(--line);background:rgba(255,255,255,.025);overflow:hidden;padding:.95rem 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee .track{display:flex;gap:3rem;width:max-content;animation:scroll 26s linear infinite;font-family:"Cairo";font-weight:800;font-size:1.12rem;color:#c9cdea;white-space:nowrap}
+.marquee .track span b{color:var(--gold)}
+@keyframes scroll{to{transform:translateX(50%)}}
+section{max-width:1180px;margin:auto;padding:5rem 1.2rem 1rem}
+.kicker{text-align:center;color:var(--cyan);font-weight:800;letter-spacing:2px;font-size:.92rem}
+section h2{text-align:center;font-size:clamp(1.9rem,4.5vw,2.9rem);font-weight:900;margin:.4rem 0 .6rem}
+section h2 span{background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{text-align:center;color:var(--muted);max-width:640px;margin:0 auto 2.8rem;font-size:1.08rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.4rem}
+.card{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.065),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:26px;padding:2rem 1.8rem;overflow:hidden;transition:transform .35s,border-color .35s,box-shadow .35s;transform-style:preserve-3d;will-change:transform}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(139,92,246,.22),transparent 45%);opacity:0;transition:opacity .35s;pointer-events:none}
+.card:hover{transform:translateY(-8px);border-color:rgba(139,92,246,.55);box-shadow:0 28px 60px rgba(0,0,0,.5),0 0 44px rgba(139,92,246,.18)}
+.card:hover::before{opacity:1}
+.card .icon{width:66px;height:66px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:2rem;background:linear-gradient(140deg,rgba(59,130,246,.3),rgba(139,92,246,.3));border:1px solid rgba(139,92,246,.45);box-shadow:0 12px 30px rgba(139,92,246,.3)}
+.card h3{font-size:1.42rem;font-weight:800;margin:1.1rem 0 .5rem}
+.card p,.card li{color:var(--muted)}
+.card ul{list-style:none;display:grid;gap:.35rem;margin-top:.6rem}
+.card li::before{content:"✦ ";color:var(--gold);font-weight:700}
+.badge{display:inline-block;background:linear-gradient(90deg,rgba(245,196,81,.2),rgba(236,72,153,.18));border:1px solid rgba(245,196,81,.45);color:var(--gold);border-radius:999px;padding:.12rem .95rem;font-size:.85rem;font-weight:800}
+.mock{height:150px;border-radius:18px;margin-bottom:1.3rem;border:1px solid var(--line);position:relative;overflow:hidden}
+.mock.rest{background:linear-gradient(140deg,#2b1207,#57260e 55%,#8a4b16)}
+.mock.store{background:linear-gradient(140deg,#0b1e3f,#173a75 55%,#2563eb)}
+.mock.grad{background:linear-gradient(140deg,#160b33,#3b1470 55%,#7c3aed)}
+.mock::after{content:"";position:absolute;inset:auto -20% -55% -20%;height:90%;background:radial-gradient(ellipse at center,rgba(255,255,255,.32),transparent 65%)}
+.mock .win{position:absolute;inset:18px 18px auto;background:rgba(5,5,15,.55);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:.7rem .9rem;backdrop-filter:blur(6px)}
+.mock .win b{font-family:"Cairo";font-size:1.05rem}
+.mock .line{height:8px;border-radius:99px;background:rgba(255,255,255,.35);margin-top:.55rem}
+.mock .line.short{width:55%}
+.mock .tag{position:absolute;bottom:14px;inset-inline-start:16px;background:rgba(5,5,15,.6);border:1px solid rgba(255,255,255,.25);padding:.15rem .9rem;border-radius:999px;font-size:.85rem;font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.4rem}
+.step{text-align:center;background:var(--glass);border:1px solid var(--line);border-radius:26px;padding:2.1rem 1.4rem;position:relative;transition:transform .35s,border-color .35s}
+.step:hover{transform:translateY(-8px);border-color:rgba(34,211,238,.55)}
+.step .num{width:66px;height:66px;margin:0 auto 1rem;border-radius:50%;background:linear-gradient(140deg,var(--cyan),var(--blue),var(--violet));color:#fff;font-family:"Cairo";font-size:1.7rem;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 36px rgba(59,130,246,.5);position:relative}
+.step .num::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1.5px dashed rgba(139,92,246,.55);animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.step h3{font-size:1.28rem;font-weight:800;margin-bottom:.4rem}
+.step p{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;max-width:820px;margin:auto}
+.chip{border:1.5px solid var(--line);background:var(--glass);color:var(--ink);border-radius:999px;padding:.65rem 1.5rem;cursor:pointer;font-weight:700;font-family:inherit;font-size:1rem;transition:all .25s;backdrop-filter:blur(6px)}
+.chip:hover{transform:translateY(-3px);border-color:rgba(139,92,246,.7)}
+.chip.on{border-color:transparent;background:linear-gradient(120deg,var(--blue),var(--violet),var(--pink));color:#fff;box-shadow:0 12px 32px rgba(139,92,246,.5);transform:translateY(-3px) scale(1.04)}
+form.card{max-width:680px;margin:auto;display:grid;gap:1.15rem;padding:2.4rem}
+form.card:hover{transform:none}
+label{font-weight:700;display:grid;gap:.4rem}
+input,select,textarea{font-family:inherit;font-size:1rem;padding:.9rem 1.15rem;border:1.5px solid var(--line);border-radius:16px;background:rgba(5,5,15,.55);color:var(--ink);width:100%;transition:border-color .25s,box-shadow .25s}
+input::placeholder,textarea::placeholder{color:#6d7194}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 4px rgba(139,92,246,.22)}
+select option{background:#0d0d22}
+.msg{border-radius:16px;padding:.9rem 1.2rem;display:none;font-weight:700}
+.msg.ok{display:block;background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.5);color:#86efac}
+.msg.err{display:block;background:rgba(239,68,68,.13);border:1px solid rgba(239,68,68,.5);color:#fca5a5}
+details{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:1.15rem 1.5rem;margin:0 auto .9rem;max-width:820px;transition:border-color .3s}
+details[open]{border-color:rgba(139,92,246,.55)}
+summary{font-weight:800;cursor:pointer;font-family:"Cairo";font-size:1.08rem}
+details p{color:var(--muted);margin-top:.55rem}
+.cta-band{max-width:1180px;margin:5rem auto 0;padding:0 1.2rem}
+.cta-band .inner{position:relative;border-radius:34px;padding:3.4rem 2rem;text-align:center;overflow:hidden;background:linear-gradient(130deg,#12275e,#3b1470 55%,#701a4d);border:1px solid rgba(255,255,255,.16);box-shadow:0 36px 90px rgba(59,20,112,.55)}
+.cta-band .inner::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 80% 0%,rgba(34,211,238,.35),transparent 60%),radial-gradient(500px 280px at 15% 110%,rgba(245,196,81,.28),transparent 60%)}
+.cta-band h2{position:relative;font-size:clamp(1.9rem,4.5vw,3rem);font-weight:900}
+.cta-band p{position:relative;color:#d5d8f2;margin:.7rem auto 1.8rem;max-width:560px}
+.cta-band .btn{position:relative;background:#fff;color:#2a1060!important;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+footer{margin-top:5.5rem;border-top:1px solid var(--line);background:rgba(5,5,15,.7);text-align:center;padding:3rem 1rem;color:var(--muted)}
+footer .logo{font-size:2.6rem}
+footer a{color:var(--cyan);font-weight:700}
+.float-wa{position:fixed;bottom:20px;left:20px;background:linear-gradient(140deg,#16a34a,#22c55e);color:#fff!important;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.7rem;box-shadow:0 14px 36px rgba(34,197,94,.45);z-index:60;animation:floaty 5s ease-in-out infinite}
+.reveal{opacity:0;transform:translateY(42px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:760px){.browser .body{grid-template-columns:1fr}.nav{justify-content:center}.nav nav{display:none}.hero{padding-top:3.6rem}form.card{padding:1.7rem 1.3rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+.bottomnav{position:fixed;bottom:0;inset-inline:0;z-index:60;background:rgba(8,8,22,.9);backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:.55rem .4rem calc(.55rem + env(safe-area-inset-bottom))}
+.bottomnav a{display:flex;flex-direction:column;align-items:center;gap:.1rem;color:var(--muted);text-decoration:none;font-weight:800;font-size:.92rem;padding:.35rem 1.4rem;border-radius:16px;transition:all .25s}
+.bottomnav a .ic{font-size:1.45rem;line-height:1.2}
+.bottomnav a.on{color:#fff;background:linear-gradient(140deg,rgba(59,130,246,.35),rgba(139,92,246,.35));box-shadow:inset 0 0 0 1px rgba(139,92,246,.5)}
+body{padding-bottom:96px}
+.float-wa{bottom:104px !important}
+</style>
+</head>
+<body>
+<script>(function(){if("scrollRestoration" in history)history.scrollRestoration="manual";
+if(location.hash)history.replaceState(null,"",location.pathname+location.search);
+var de=document.documentElement;de.style.scrollBehavior="auto";
+function top(){window.scrollTo(0,0);}
+top();document.addEventListener("DOMContentLoaded",top);
+window.addEventListener("load",function(){top();setTimeout(top,60);setTimeout(top,250);setTimeout(function(){top();de.style.scrollBehavior="";},600);});})();</script>
+
+
+<div id="progress"></div>
+<div class="aurora"></div>
+<div class="grid-bg"></div>
+<div class="topbar" id="topbar"></div>
+<header>
+  <div class="nav">
+    <div class="logo-wrap"><img src="logo.png" alt="شعار مشروعك"><div class="logo">مشروعك<small>MASHROAK STUDIO</small></div></div>
+    <nav>
+      <a href="#services">خدماتنا</a>
+      <a href="#demos">النماذج</a>
+      <a href="#how">كيف نعمل</a>
+      <a href="#quote">المميزات</a>
+      <a href="#faq">الأسئلة الشائعة</a>
+    </nav>
+    <a class="btn" href="#order">ابدأ مشروعك ⚡</a>
+  </div>
+</header>
+
+<div class="hero">
+  <img src="logo.png" alt="شعار مشروعك" style="width:118px;height:118px;object-fit:contain;margin:0 auto 1.4rem;display:block;filter:drop-shadow(0 18px 44px rgba(99,102,241,.65));animation:floaty 6s ease-in-out infinite">
+  <span class="pill"><span class="dot"></span> متاحين لاستقبال مشاريع جديدة</span>
+  <h1 id="heroTitle">نبني موقعك… وكل ما يحتاجه <span class="grad">مشروعك الرقمي</span></h1>
+  <p id="heroDesc">أساسنا تصميم وبرمجة المواقع والمتاجر وواجهات مشاريع التخرج، ونضيف عليها منيو باركود وصفحات هبوط وفيديوهات إعلانية — كلها بتجربة فخمة من أول نظرة، والسعر حسب مميزاتك بالضبط، بدون مفاجآت.</p>
+  <div class="cta">
+    <a class="btn" href="#order">اطلب عرض سعر اليوم 🚀</a>
+    <a class="btn alt" href="#demos">شوف النماذج التجريبية ✨</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b data-count="3">0</b><span>خدمات متخصصة</span></div>
+    <div class="stat"><b data-count="4">0</b><span>خطوات واضحة للإطلاق</span></div>
+    <div class="stat"><b>24/7</b><span>طلبات تستقبلها بلا توقف</span></div>
+    <div class="stat"><b data-count="100" data-suffix="%">0</b><span>تصميم حسب هويتك</span></div>
+  </div>
+
+  <div class="browser" aria-hidden="true">
+    <div class="bar"><i style="background:#ef4444"></i><i style="background:#f5c451"></i><i style="background:#22c55e"></i><span class="url">your-website.satr</span></div>
+    <div class="body">
+      <div>
+        <h3>واجهة تخطف العين…<br>وتحوّل الزائر إلى <span>عميل</span></h3>
+        <p>سرعة، جمال، وتجربة جوال سلسة. هكذا يبدو موقعك القادم مع مشروعك.</p>
+        <span class="mini-btn">ابدأ الآن ⚡</span>
+      </div>
+      <div class="dash">
+        <div class="row"><span>طلبات اليوم</span><b>لوحة متابعة مباشرة</b></div>
+        <div class="bars"><i style="height:38%"></i><i style="height:55%;animation-delay:-.4s"></i><i style="height:46%;animation-delay:-.8s"></i><i style="height:70%;animation-delay:-1.2s"></i><i style="height:62%;animation-delay:-1.6s"></i><i style="height:86%;animation-delay:-2s"></i><i style="height:100%;animation-delay:-2.4s"></i></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="marqueeTrack"></div></div>
+
+<section id="packages">
+  <div class="kicker reveal">✦ اختر باقتك ✦</div>
+  <h2 class="reveal">ابدأ بضغطة <span>وحدة</span></h2>
+  <p class="sub reveal">اختر نوع موقعك، وبعدها أضف المميزات اللي تبغاها للسلة تحت 🛒</p>
+  <div class="grid" id="packageGrid">
+    <button type="button" class="card reveal pkg" data-type="موقع مطعم أو كافيه" style="text-align:right;cursor:pointer;color:var(--ink);font-family:inherit"><div class="icon">🍽️</div><h3>موقع مطعم أو كافيه</h3><p>قائمة طعام وحجز طاولات وطلبات مباشرة.</p><span class="badge">اخترني 👆</span></button>
+    <button type="button" class="card reveal pkg" data-type="متجر إلكتروني" style="text-align:right;cursor:pointer;color:var(--ink);font-family:inherit"><div class="icon">🛒</div><h3>متجر إلكتروني</h3><p>منتجات وسلة شراء وصفحة منتج تبيع عنك.</p><span class="badge">اخترني 👆</span></button>
+    <button type="button" class="card reveal pkg" data-type="مشروع تخرج / جامعة" style="text-align:right;cursor:pointer;color:var(--ink);font-family:inherit"><div class="icon">🎓</div><h3>مشروع تخرج</h3><p>واجهة ولوحة متابعة تبهر لجنة المناقشة.</p><span class="badge">اخترني 👆</span></button>
+    <button type="button" class="card reveal pkg" data-type="موقع تعريفي / شركة" style="text-align:right;cursor:pointer;color:var(--ink);font-family:inherit"><div class="icon">🏢</div><h3>موقع تعريفي / شركة</h3><p>حضور رقمي فخم يعرّف بعملك وخدماتك.</p><span class="badge">اخترني 👆</span></button>
+    <button type="button" class="card reveal pkg" data-type="منيو باركود" style="text-align:right;cursor:pointer;color:var(--ink);font-family:inherit"><div class="icon">📱</div><h3>منيو باركود</h3><p>قائمة مطعمك أو كافيهك برمز QR يمسحه العميل ويطلب.</p><span class="badge">اخترني 👆</span></button>
+    <button type="button" class="card reveal pkg" data-type="صفحة هبوط" style="text-align:right;cursor:pointer;color:var(--ink);font-family:inherit"><div class="icon">🎯</div><h3>صفحة هبوط</h3><p>صفحة واحدة مركزة لحملتك أو منتجك تحوّل الزائر لعميل.</p><span class="badge">اخترني 👆</span></button>
+    <button type="button" class="card reveal pkg" data-type="فيديو إعلاني" style="text-align:right;cursor:pointer;color:var(--ink);font-family:inherit"><div class="icon">🎬</div><h3>فيديو إعلاني</h3><p>مونتاج إعلان لمنتجك أو براندك يوقف التمرير ويبيع.</p><span class="badge">اخترني 👆</span></button>
+    <button type="button" class="card reveal pkg" data-type="غير ذلك" style="text-align:right;cursor:pointer;color:var(--ink);font-family:inherit"><div class="icon">💡</div><h3>أخرى — فكرتي الخاصة</h3><p>عندك فكرة مختلفة؟ احكِ لنا عنها ونبنيها لك.</p><span class="badge">اخترني 👆</span></button>
+  </div>
+</section>
+
+<section id="services">
+  <div class="kicker reveal">✦ خدماتنا ✦</div>
+  <h2 class="reveal">وش يسوي <span>مشروعك؟</span></h2>
+  <p class="sub reveal">خدمات رقمية متكاملة، وكل خدمة تُفصَّل على مقاس مشروعك وهويتك بالضبط</p>
+  <div class="grid">
+    <div class="card reveal"><div class="icon">🍽️</div><h3>مواقع مطاعم وكافيهات</h3>
+      <ul><li>قائمة طعام فاخرة بالصور والتصنيفات</li><li>حجز طاولات وطلبات مباشرة</li><li>موقعك على الخريطة وروابط التواصل</li><li>تجربة جوال سريعة تخطف العين</li></ul></div>
+    <div class="card reveal"><div class="icon">🛒</div><h3>متاجر إلكترونية</h3>
+      <ul><li>منتجات منظمة بتصنيفات أنيقة</li><li>سلة شراء ودفع إلكتروني سلس</li><li>ربط الطلبات بواتساب ولوحة تحكم</li><li>صفحة منتج تبيع على مدار الساعة</li></ul></div>
+    <div class="card reveal"><div class="icon">🎓</div><h3>مشاريع تخرج وجامعات</h3>
+      <ul><li>واجهة احترافية تعرض فكرتك بوضوح</li><li>لوحة متابعة وتقارير مرتبة</li><li>عرض يليق بيوم المناقشة</li><li>خطوات واضحة ومتابعة مباشرة</li></ul></div>
+  </div>
+</section>
+
+<section id="demos">
+  <div class="kicker reveal">✦ معرض الإمكانيات ✦</div>
+  <h2 class="reveal">نماذج <span>تجريبية</span></h2>
+  <p class="sub reveal">نماذج بنيناها لعرض إمكانياتنا بأسماء افتراضية — ليست أعمال عملاء، وموقعك سيكون أجمل لأنه مصمم لك</p>
+  <div class="grid">
+    <div class="card reveal"><div class="mock rest"><div class="win"><b>مطعم نكهة 🍽️</b><div class="line"></div><div class="line short"></div></div><span class="tag">قائمة + حجز طاولة</span></div>
+      <span class="badge">نموذج تجريبي</span><h3>مطعم «نكهة»</h3>
+      <p>قائمة طعام بتصنيفات، وحجز طاولة بضغطة واحدة، وروابط طلب مباشرة بأجواء دافئة فاخرة.</p><a class="btn" style="margin-top:1.2rem;padding:.6rem 1.6rem" href="demo-restaurant.html">جرّب النموذج الحي 🍽️</a></div>
+    <div class="card reveal"><div class="mock store"><div class="win"><b>متجر لمسة 🛒</b><div class="line"></div><div class="line short"></div></div><span class="tag">منتجات + سلة + دفع</span></div>
+      <span class="badge">نموذج تجريبي</span><h3>متجر «لمسة»</h3>
+      <p>منتجات بسلة شراء وإتمام طلب سلس، وصفحة منتج مصممة لتقنع وتبيع.</p><a class="btn" style="margin-top:1.2rem;padding:.6rem 1.6rem" href="demo-store.html">جرّب النموذج الحي 🛒</a></div>
+    <div class="card reveal"><div class="mock grad"><div class="win"><b>مشروع تخرج 🎓</b><div class="line"></div><div class="line short"></div></div><span class="tag">لوحة متابعة وتقارير</span></div>
+      <span class="badge">نموذج تجريبي</span><h3>واجهة مشروع تخرج</h3>
+      <p>لوحة متابعة تعرض الفكرة والنتائج بشكل مرتب جاهز يبهر لجنة المناقشة.</p><a class="btn" style="margin-top:1.2rem;padding:.6rem 1.6rem" href="demo-grad.html">جرّب النموذج الحي 🎓</a></div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="kicker reveal">✦ رحلتك معنا ✦</div>
+  <h2 class="reveal">كيف <span>نعمل؟</span></h2>
+  <p class="sub reveal">أربع خطوات واضحة من أول رسالة إلى لحظة الإطلاق</p>
+  <div class="steps">
+    <div class="step reveal"><div class="num">1</div><h3>ترسل فكرتك</h3><p>عبر النموذج أو واتساب، وتختار المميزات اللي تحتاجها</p></div>
+    <div class="step reveal"><div class="num">2</div><h3>عرض سعر واضح</h3><p>السعر والمدة حسب المميزات، بدون مفاجآت</p></div>
+    <div class="step reveal"><div class="num">3</div><h3>التصميم والبرمجة</h3><p>نبني موقعك ونشاركك التقدم خطوة بخطوة</p></div>
+    <div class="step reveal"><div class="num">4</div><h3>الإطلاق والدعم</h3><p>موقعك جاهز لعملائك، ونتابع معك بعد الإطلاق</p></div>
+  </div>
+</section>
+
+<section id="preview">
+  <div class="kicker reveal">✦ جرّب بنفسك ✦</div>
+  <h2 class="reveal">شوف موقعك <span>قبل ما تطلب</span></h2>
+  <p class="sub reveal">اكتب اسم مشروعك واختر لونك، وشوف شكله مباشرة:</p>
+  <div class="card reveal" style="max-width:860px;margin:auto">
+    <div style="display:grid;grid-template-columns:1fr;gap:1rem;margin-bottom:1.4rem">
+      <label>اسم مشروعك
+        <input id="previewName" maxlength="30" placeholder="مثال: مطعم نكهة">
+      </label>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center" id="previewColors">
+        <button type="button" class="chip on" data-c1="#3b82f6" data-c2="#8b5cf6">أزرق وبنفسجي 💙</button>
+        <button type="button" class="chip" data-c1="#f59e0b" data-c2="#ef4444">ذهبي وناري 🔥</button>
+        <button type="button" class="chip" data-c1="#22c55e" data-c2="#06b6d4">أخضر وسماوي 🌿</button>
+        <button type="button" class="chip" data-c1="#ec4899" data-c2="#8b5cf6">وردي وبنفسجي 🌸</button>
+      </div>
+    </div>
+    <div style="border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#0a0a1c">
+      <div style="display:flex;gap:.45rem;align-items:center;padding:.7rem 1rem;border-bottom:1px solid var(--line)">
+        <i style="width:11px;height:11px;border-radius:50%;background:#ef4444;display:block"></i>
+        <i style="width:11px;height:11px;border-radius:50%;background:#f5c451;display:block"></i>
+        <i style="width:11px;height:11px;border-radius:50%;background:#22c55e;display:block"></i>
+        <span id="previewUrl" dir="ltr" style="margin-inline-start:.6rem;color:var(--muted);font-size:.85rem">your-project.site</span>
+      </div>
+      <div id="previewHero" style="padding:2.6rem 1.6rem;text-align:center;background:radial-gradient(600px 300px at 50% -10%,rgba(59,130,246,.45),transparent 65%)">
+        <div id="previewTitle" style="font-family:Cairo;font-size:2.2rem;font-weight:900;line-height:1.4">مشروعك</div>
+        <p style="color:var(--muted);margin:.6rem 0 1.4rem">أهلًا بك في موقعنا، تجربة تليق فيك من أول نظرة ✨</p>
+        <span id="previewBtn" style="display:inline-block;padding:.7rem 2rem;border-radius:999px;font-weight:800;color:#fff;background:linear-gradient(120deg,#3b82f6,#8b5cf6)">اطلب الآن 🚀</span>
+        <div style="display:flex;gap:.8rem;justify-content:center;margin-top:1.8rem;flex-wrap:wrap">
+          <span style="background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:16px;padding:.9rem 1.4rem">⭐ جودة عالية</span>
+          <span style="background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:16px;padding:.9rem 1.4rem">⚡ سرعة فائقة</span>
+          <span style="background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:16px;padding:.9rem 1.4rem">💬 دعم دائم</span>
+        </div>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:1.3rem"><a class="btn" href="#order">أبغى موقعي كذا 😍</a></p>
+  </div>
+</section>
+
+<section id="quote">
+  <div class="kicker reveal">✦ صمّم باقتك ✦</div>
+  <h2 class="reveal">كم يكلف <span>موقعك؟</span></h2>
+  <p class="sub reveal">السعر يعتمد على المميزات، مو رقم واحد للجميع. اختر اللي تحتاجه وسنجهز طلبك:</p>
+  <div class="chips reveal" id="featureChips"></div>
+</section>
+
+<section id="order">
+  <div class="kicker reveal">✦ ابدأ الآن ✦</div>
+  <h2 class="reveal">سلة الطلب <span>وإتمامها</span></h2>
+  <p class="sub reveal">عبّي النموذج وبنرد عليك بعرض سعر حسب مميزاتك</p>
+  <div class="card reveal" id="cartCard" style="max-width:860px;margin:0 auto 1.4rem">
+    <h3 style="font-family:Cairo;font-weight:900">🛒 سلة طلبك</h3>
+    <p class="sub" id="cartSummary" style="margin:.5rem 0 0">اختر باقتك من فوق وأضف مميزاتك، وبتظهر هنا. السعر نحدده لك بعد مراجعة الطلب خلال ساعة إلى يوم، بدون أي التزام قبل موافقتك.</p>
+  </div>
+  <form class="card reveal" id="orderForm">
+    <label>الاسم
+      <input id="fName" required minlength="2" maxlength="80" placeholder="اسمك الكريم">
+    </label>
+    <label>رقم الجوال (واتساب)
+      <input id="fPhone" required dir="ltr" style="text-align:right" placeholder="05xxxxxxxx" pattern="[0-9+ ]{7,20}">
+    </label>
+    <label>نوع الموقع
+      <select id="fType">
+        <option>موقع مطعم أو كافيه</option>
+        <option>متجر إلكتروني</option>
+        <option>مشروع تخرج / جامعة</option>
+        <option>موقع تعريفي / شركة</option>
+        <option>منيو باركود</option>
+          <option>صفحة هبوط</option>
+          <option>فيديو إعلاني</option>
+          <option>غير ذلك</option>
+      </select>
+    </label>
+    <div id="otherFields" style="display:none">
+      <label>وش فكرة موقعك؟
+        <textarea id="oIdea" rows="2" required maxlength="600" placeholder="احكِ فكرتك باختصار"></textarea>
+      </label>
+      <label>وش المميزات اللي تبغاها؟
+        <textarea id="oFeatures" rows="2" required maxlength="600" placeholder="مثال: حجز، دفع، لوحة تحكم، إشعارات…"></textarea>
+      </label>
+      <label>شلون آلية عمل موقعك؟
+        <textarea id="oHow" rows="2" required maxlength="600" placeholder="كيف بيستخدمه العميل خطوة بخطوة؟"></textarea>
+      </label>
+      <label>كيف تبغى التصميم؟
+        <input id="oDesign" required maxlength="200" placeholder="مثال: فخم داكن، أو فاتح وملون، أو بسيط">
+      </label>
+      <label>وش اسم موقعك؟
+        <input id="oName" required maxlength="80" placeholder="اسم مشروعك أو موقعك">
+      </label>
+    </div>
+    <label>تفاصيل إضافية (اختياري)
+      <textarea id="fDetails" rows="4" maxlength="2000" placeholder="احكِ لنا عن فكرتك، ومتى تحتاج الموقع جاهزًا؟"></textarea>
+    </label>
+    <div class="msg" id="formMsg"></div>
+    <button class="btn" type="submit" id="submitBtn" style="justify-content:center">أرسل الطلب 🚀</button>
+    <button class="btn wa" type="button" id="waBtn" style="justify-content:center">أو اطلب عبر واتساب مباشرة 💬</button>
+  </form>
+</section>
+
+<section id="faq">
+  <div class="kicker reveal">✦ قبل ما تبدأ ✦</div>
+  <h2 class="reveal">الأسئلة <span>الشائعة</span></h2>
+  <p class="sub reveal">كل ما تحتاج تعرفه قبل ما تبدأ</p>
+  <details class="reveal"><summary>كم سعر الموقع؟</summary>
+    <p>السعر حسب المميزات: عدد الصفحات، الدفع الإلكتروني، الحجز، لوحة التحكم، والدعم. اختر مميزاتك من الأعلى واطلب عرض سعر دقيقًا.</p></details>
+  <details class="reveal"><summary>كم يستغرق بناء الموقع؟</summary>
+    <p>يعتمد على حجم المشروع ومميزاته، ونحدد لك المدة بوضوح في عرض السعر قبل ما نبدأ.</p></details>
+  <details class="reveal"><summary>هل النماذج المعروضة أعمال عملاء؟</summary>
+    <p>لا، النماذج المعروضة تجريبية بنيناها بأنفسنا لعرض إمكانياتنا، وبأسماء افتراضية. موقعك سيُبنى خصيصًا لك.</p></details>
+  <details class="reveal"><summary>كيف أطلب؟</summary>
+    <p>عبّي نموذج الطلب في هذه الصفحة، أو راسلنا واتساب، أو عبر رسائل TikTok الخاصة، وسنرد عليك بعرض سعر.</p></details>
+</section>
+
+<div class="cta-band reveal"><div class="inner">
+  <h2>فكرتك تستاهل موقعًا يبهر من أول نظرة ✨</h2>
+  <p>أرسل طلبك الحين، وخلّنا نحوّل فكرتك إلى حضور رقمي فخم يليق باسمك.</p>
+  <a class="btn" href="#order">ابدأ الآن مع مشروعك ⚡</a>
+</div></div>
+
+<footer>
+  <img src="logo.png" alt="شعار مشروعك" style="width:92px;height:92px;object-fit:contain;filter:drop-shadow(0 12px 30px rgba(99,102,241,.5))">
+  <div class="logo">مشروعك</div>
+  <p>نحوّل فكرتك لموقع متكامل ⚡</p>
+  <p style="margin-top:.6rem">
+    <a id="footWa" href="#" target="_blank" rel="noopener">واتساب</a> ·
+    <a href="https://www.tiktok.com/@satr_38" target="_blank" rel="noopener">TikTok ‏@satr_38</a>
+  </p>
+  <p style="margin-top:1.1rem;font-size:.9rem">© مشروعك — جميع الحقوق محفوظة</p>
+</footer>
+<a class="float-wa" id="floatWa" href="#" target="_blank" rel="noopener" aria-label="واتساب">💬</a>
+
+<script src="firebase-config.js?v=2"></script>
+<nav class="bottomnav">
+  <a href="index.html" class="on"><span class="ic">🏠</span>الرئيسية</a>
+  <a href="#order" id="cartTab"><span class="ic">🛒</span>السلة <b id="cartCount" style="background:linear-gradient(120deg,#3b82f6,#ec4899);color:#fff;border-radius:999px;padding:0 .5rem;font-size:.8rem">0</b></a>
+  <a href="orders.html"><span class="ic">📦</span>الطلبات</a>
+  <a href="account.html"><span class="ic">👤</span>الحساب</a>
+</nav>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+(function(){
+  "use strict";
+  var state = { whatsapp: "966500919401", features: [] };
+  var FEATURES = ["صفحات إضافية","دفع إلكتروني","حجز مواعيد/طاولات","لوحة تحكم","ربط واتساب","خرائط وموقع","مدونة/أخبار","دعم وصيانة"];
+  var db = null;
+  var currentUser = null;
+
+  // شريط متحرك
+  var words = ["تصميم فخم","متاجر إلكترونية","مواقع مطاعم","مشاريع تخرج","لوحات تحكم","تجربة جوال سلسة","سعر حسب المميزات","إطلاق سريع"];
+  var track = document.getElementById("marqueeTrack");
+  var seq = words.map(function(w){ return "<span>" + w + " <b>✦</b></span>"; }).join("");
+  track.innerHTML = seq + seq;
+
+  // ظهور عند التمرير + عدّادات
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (!e.isIntersecting) return;
+      e.target.classList.add("in");
+      io.unobserve(e.target);
+    });
+  }, { threshold: .14 });
+  document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+
+  document.querySelectorAll("[data-count]").forEach(function(el){
+    var target = +el.getAttribute("data-count"), suffix = el.getAttribute("data-suffix") || "";
+    var start = null;
+    function tick(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / 1400, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+
+  // توهج يتبع المؤشر على البطاقات
+  document.querySelectorAll(".card").forEach(function(card){
+    card.addEventListener("pointermove", function(ev){
+      var r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", ((ev.clientX - r.left) / r.width * 100) + "%");
+      card.style.setProperty("--my", ((ev.clientY - r.top) / r.height * 100) + "%");
+    });
+  });
+
+  // شريط تقدم التمرير
+  var bar = document.getElementById("progress");
+  addEventListener("scroll", function(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max * 100) : 0) + "%";
+  }, { passive: true });
+
+  // اختيار المميزات
+  var chipsBox = document.getElementById("featureChips");
+  FEATURES.forEach(function(f){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = f;
+    b.addEventListener("click", function(){
+      b.classList.toggle("on");
+      var i = state.features.indexOf(f);
+      if (i >= 0) state.features.splice(i,1); else state.features.push(f);
+    });
+    chipsBox.appendChild(b);
+  });
+
+  function waLink(text){
+    return "https://wa.me/" + state.whatsapp + "?text=" + encodeURIComponent(text);
+  }
+  function refreshWa(){
+    var link = waLink("مرحبًا مشروعك، أبغى عرض سعر لموقع.");
+    document.getElementById("floatWa").href = link;
+    document.getElementById("footWa").href = link;
+  }
+  refreshWa();
+
+  function orderData(){
+    return {
+      name: document.getElementById("fName").value.trim(),
+      phone: document.getElementById("fPhone").value.trim(),
+      type: document.getElementById("fType").value,
+      features: state.features.slice(),
+      details: (function(){
+        var d = document.getElementById("fDetails").value.trim();
+        if (document.getElementById("fType").value === "غير ذلك") {
+          var parts = [];
+          var idea = document.getElementById("oIdea").value.trim();
+          var feats = document.getElementById("oFeatures").value.trim();
+          var how = document.getElementById("oHow").value.trim();
+          var design = document.getElementById("oDesign").value.trim();
+          var nm = document.getElementById("oName").value.trim();
+          if (nm) parts.push("اسم الموقع: " + nm);
+          if (idea) parts.push("الفكرة: " + idea);
+          if (feats) parts.push("المميزات المطلوبة: " + feats);
+          if (how) parts.push("آلية العمل: " + how);
+          if (design) parts.push("التصميم: " + design);
+          if (parts.length) d = parts.join("\n") + (d ? "\n" + d : "");
+        }
+        return d.slice(0, 2000);
+      })()
+    };
+  }
+  function orderText(d){
+    return "طلب عرض سعر من موقع مشروعك\nالاسم: " + d.name +
+      "\nالجوال: " + d.phone + "\nالنوع: " + d.type +
+      "\nالمميزات: " + (d.features.length ? d.features.join("، ") : "غير محددة") +
+      (d.details ? "\nالتفاصيل: " + d.details : "");
+  }
+  function showMsg(ok, text){
+    var m = document.getElementById("formMsg");
+    m.className = "msg " + (ok ? "ok" : "err");
+    m.textContent = text;
+  }
+
+  if (window.MASHROAK_FIREBASE_CONFIG && window.firebase) {
+    try {
+      firebase.initializeApp(window.MASHROAK_FIREBASE_CONFIG);
+      db = firebase.firestore();
+      firebase.auth().onAuthStateChanged(function(u){
+        currentUser = u;
+    var btn = document.getElementById("submitBtn");
+        if (btn && !btn.disabled) btn.textContent = u ? "أرسل الطلب 🚀" : "سجّل دخولك للطلب 🔐";
+      });
+      db.collection("settings").doc("site").get().then(function(snap){
+        if (!snap.exists) return;
+        var s = snap.data() || {};
+        if (s.heroTitle) document.getElementById("heroTitle").textContent = s.heroTitle;
+        if (s.heroDesc) document.getElementById("heroDesc").textContent = s.heroDesc;
+        if (s.whatsapp) { state.whatsapp = String(s.whatsapp).replace(/[^0-9]/g,""); refreshWa(); }
+        if (s.announcement) {
+          var tb = document.getElementById("topbar");
+          tb.textContent = s.announcement; tb.style.display = "block";
+        }
+      }).catch(function(){});
+    } catch(e) { db = null; }
+  }
+
+  document.getElementById("waBtn").addEventListener("click", function(){
+    var d = orderData();
+    window.open(waLink(d.name || d.phone ? orderText(d) : "مرحبًا مشروعك، أبغى عرض سعر لموقع."), "_blank");
+  });
+
+
+  // حفظ التصفح والمسودة تلقائيًا
+  function saveDraft(){
+    try { localStorage.setItem("satr-draft", JSON.stringify({ data: orderData(), at: Date.now() })); } catch(e){}
+  }
+  try {
+    var saved = JSON.parse(localStorage.getItem("satr-draft") || "null");
+    if (saved && saved.data) {
+      if (saved.data.name) document.getElementById("fName").value = saved.data.name;
+      if (saved.data.phone) document.getElementById("fPhone").value = saved.data.phone;
+      if (saved.data.type) document.getElementById("fType").value = saved.data.type;
+      if (saved.data.details) document.getElementById("fDetails").value = saved.data.details;
+      (saved.data.features || []).forEach(function(f){
+        if (state.features.indexOf(f) < 0) state.features.push(f);
+      });
+      chipsBox.querySelectorAll(".chip").forEach(function(c){
+        if (state.features.indexOf(c.textContent) >= 0) c.classList.add("on");
+      });
+    }
+  } catch(e){}
+  ["fName","fPhone","fType","fDetails"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", saveDraft);
+    document.getElementById(id).addEventListener("change", saveDraft);
+  });
+  chipsBox.addEventListener("click", function(){ setTimeout(saveDraft, 0); });
+  document.querySelectorAll('a[href^="demo-"]').forEach(function(a){
+    a.addEventListener("click", function(){
+      try {
+        var seen = JSON.parse(localStorage.getItem("satr-viewed") || "[]");
+        if (seen.indexOf(a.getAttribute("href")) < 0) seen.push(a.getAttribute("href"));
+        localStorage.setItem("satr-viewed", JSON.stringify(seen));
+      } catch(e){}
+    });
+  });
+
+
+  // الباقات والسلة
+  function refreshCart(){
+    var type = document.getElementById("fType").value;
+    var n = state.features.length;
+    document.getElementById("cartCount").textContent = n;
+    document.getElementById("cartSummary").textContent =
+      "الباقة: " + type + " — المميزات المختارة: " + (n ? state.features.join("، ") : "لا شيء بعد، أضف من قسم المميزات فوق") +
+      ". السعر نحدده لك بعد مراجعة الطلب خلال ساعة إلى يوم، وبيظهر في صفحة طلباتك، بدون أي التزام قبل موافقتك.";
+  }
+  document.querySelectorAll(".pkg").forEach(function(card){
+    card.addEventListener("click", function(){
+      document.getElementById("fType").value = card.dataset.type;
+      document.querySelectorAll(".pkg").forEach(function(x){ x.style.borderColor = ""; });
+      card.style.borderColor = "rgba(34,211,238,.9)";
+      refreshCart(); saveDraft();
+      document.getElementById("quote").scrollIntoView({ behavior: "smooth" });
+    });
+  });
+  chipsBox.addEventListener("click", function(){ setTimeout(refreshCart, 0); });
+  function toggleOther(){
+    document.getElementById("otherFields").style.display =
+      document.getElementById("fType").value === "غير ذلك" ? "block" : "none";
+  }
+  document.getElementById("fType").addEventListener("change", function(){ refreshCart(); toggleOther(); });
+  document.querySelectorAll(".pkg").forEach(function(c){ c.addEventListener("click", toggleOther); });
+  toggleOther();
+  refreshCart();
+
+  document.getElementById("orderForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var d = orderData();
+    if (d.name.length < 2 || d.phone.length < 7) {
+      showMsg(false, "تأكد من الاسم ورقم الجوال ثم حاول مرة ثانية.");
+      return;
+    }
+    if (d.type === "غير ذلك") {
+      var missing = ["oName","oIdea","oFeatures","oHow","oDesign"].some(function(id){
+        return !document.getElementById(id).value.trim();
+      });
+      if (missing) {
+        showMsg(false, "عشان طلبك يكون واضح لنا، عبّي كل خانات فكرتك: الاسم، الفكرة، المميزات، آلية العمل، والتصميم ✍️");
+        document.getElementById("otherFields").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+    }
+    if (!db) {
+      window.open(waLink(orderText(d)), "_blank");
+      showMsg(true, "فتحنا لك واتساب برسالة طلب جاهزة، اضغط إرسال وبنرد عليك.");
+      return;
+    }
+    if (!currentUser) {
+      saveDraft();
+      showMsg(false, "عشان يوصلك طلبك وتتابعه، سجّل دخولك أولًا — بنرجعك هنا وطلبك محفوظ 🔐");
+      setTimeout(function(){ location.href = "account.html?next=index.html%23order"; }, 900);
+      return;
+    }
+    var btn = document.getElementById("submitBtn");
+    btn.disabled = true; btn.textContent = "جارٍ الإرسال…";
+    d.status = "new";
+    d.customerId = currentUser.uid;
+    d.customerEmail = currentUser.email || "";
+    d.createdAt = firebase.firestore.FieldValue.serverTimestamp();
+    db.collection("orders").add(d).then(function(){
+      try { localStorage.removeItem("satr-draft"); } catch(e){}
+      fetch("https://formsubmit.co/ajax/salnasiri34@gmail.com", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ _subject: "طلب جديد في مشروعك 🛒", name: d.name, phone: d.phone, type: d.type, features: d.features.join("، ") || "بدون مميزات إضافية", details: d.details || "-", email: d.customerEmail })
+      }).catch(function(){});
+      showMsg(true, "وصلنا طلبك ✅ تابعه وتواصل معنا من خانة الطلبات تحت 📦");
+      document.getElementById("orderForm").reset();
+      state.features = [];
+      chipsBox.querySelectorAll(".chip.on").forEach(function(c){ c.classList.remove("on"); });
+    }).catch(function(e){
+      showMsg(false, "تعذر إرسال الطلب (" + ((e && e.code) || "خطأ") + ")، جرّب مرة ثانية أو زر واتساب.");
+    }).finally(function(){
+      btn.disabled = false; btn.textContent = "أرسل الطلب 🚀";
+    });
+  });
+})();
+
+  // معاينة مباشرة
+  (function(){
+    var name = document.getElementById("previewName");
+    if (!name) return;
+    name.addEventListener("input", function(){
+      var v = name.value.trim();
+      document.getElementById("previewTitle").textContent = v || "مشروعك";
+      document.getElementById("previewUrl").textContent = v ? "your-project.site" : "your-project.site";
+      var f = document.getElementById("fName");
+      if (f && v && !f.value) f.value = v;
+    });
+    document.querySelectorAll("#previewColors .chip").forEach(function(ch){
+      ch.addEventListener("click", function(){
+        document.querySelectorAll("#previewColors .chip").forEach(function(x){ x.classList.remove("on"); });
+        ch.classList.add("on");
+        document.getElementById("previewBtn").style.background = "linear-gradient(120deg," + ch.dataset.c1 + "," + ch.dataset.c2 + ")";
+        document.getElementById("previewHero").style.background = "radial-gradient(600px 300px at 50% -10%," + ch.dataset.c1 + "73,transparent 65%)";
+        document.getElementById("previewTitle").style.background = "linear-gradient(90deg,#fff," + ch.dataset.c1 + "," + ch.dataset.c2 + ")";
+        document.getElementById("previewTitle").style.webkitBackgroundClip = "text";
+        document.getElementById("previewTitle").style.color = "transparent";
+      });
+    });
+  })();
+</script>
+</body>
+</html>

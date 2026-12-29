@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نكهة | نموذج مطعم تجريبي — مشروعك</title><link rel="icon" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#140a05;--ink:#fff7ed;--muted:#d6bfa8;--gold:#f5c451;--amber:#f59e0b;--line:rgba(255,255,255,.12);--glass:rgba(255,255,255,.05)}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:"IBM Plex Sans Arabic",sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(245,158,11,.32),transparent 60%),radial-gradient(800px 480px at 5% 15%,rgba(180,83,9,.28),transparent 60%),var(--bg);color:var(--ink);line-height:1.85;overflow-x:hidden;padding-bottom:96px}
+h1,h2,h3{font-family:Cairo}.wrap{max-width:1150px;margin:auto;padding:0 1.2rem}
+header{position:sticky;top:0;z-index:20;background:rgba(20,10,5,.75);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:.9rem 0;gap:1rem;flex-wrap:wrap}
+.logo{font-family:Cairo;font-size:1.9rem;font-weight:900}.logo span{color:var(--gold)}
+.badge{background:rgba(245,196,81,.16);border:1px solid rgba(245,196,81,.5);color:var(--gold);border-radius:999px;padding:.15rem 1rem;font-weight:800;font-size:.88rem}
+.btn{background:linear-gradient(120deg,#b45309,var(--amber),var(--gold));color:#2a1503;border:0;border-radius:999px;padding:.8rem 1.9rem;font-weight:900;font-family:inherit;font-size:1rem;cursor:pointer;box-shadow:0 12px 34px rgba(245,158,11,.4);transition:transform .25s}
+.btn:hover{transform:translateY(-3px)}.btn.ghost{background:var(--glass);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.hero{text-align:center;padding:4.5rem 0 2.5rem}
+.hero .emoji{font-size:4.2rem;animation:floaty 5s ease-in-out infinite;display:inline-block}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.hero h1{font-size:clamp(2.4rem,6.5vw,4.4rem);font-weight:900;line-height:1.35}
+.hero h1 span{background:linear-gradient(90deg,var(--gold),#fff,var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:620px;margin:1rem auto 2rem;font-size:1.12rem}
+section{padding:2.6rem 0}h2{text-align:center;font-size:2.2rem;font-weight:900}.sub{text-align:center;color:var(--muted);margin-bottom:2rem}
+.cats{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem}
+.cat{border:1.5px solid var(--line);background:var(--glass);color:var(--ink);border-radius:999px;padding:.55rem 1.5rem;font-family:inherit;font-weight:800;cursor:pointer;transition:all .25s}
+.cat.on{background:linear-gradient(120deg,#b45309,var(--gold));color:#2a1503;border-color:transparent;box-shadow:0 10px 28px rgba(245,158,11,.45)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.3rem}
+.dish{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:26px;padding:1.6rem;transition:transform .3s,border-color .3s;animation:rise .6s ease both}
+.dish:hover{transform:translateY(-7px);border-color:rgba(245,196,81,.6)}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.dish .pic{font-size:3.4rem;text-align:center;background:radial-gradient(circle at 50% 40%,rgba(245,196,81,.28),rgba(255,255,255,.03) 70%);border-radius:20px;padding:1.4rem 0;margin-bottom:1rem}
+.dish h3{font-size:1.3rem;font-weight:800}.dish p{color:var(--muted);font-size:.96rem}
+.dish .row{display:flex;justify-content:space-between;align-items:center;margin-top:1rem}
+.price{font-family:Cairo;font-weight:900;font-size:1.3rem;color:var(--gold)}
+.add{background:linear-gradient(120deg,#b45309,var(--gold));border:0;color:#2a1503;font-weight:900;border-radius:999px;padding:.45rem 1.3rem;cursor:pointer;font-family:inherit;transition:transform .2s}
+.add:hover{transform:scale(1.07)}
+.cartbar{position:fixed;bottom:18px;inset-inline:0;display:flex;justify-content:center;z-index:30;pointer-events:none}
+.cartbar button{pointer-events:auto}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:50;padding:1rem}
+.modal.open{display:flex}
+.sheet{background:linear-gradient(165deg,#2b1708,#1a0e05);border:1px solid rgba(245,196,81,.4);border-radius:28px;padding:2.2rem;max-width:480px;width:100%;box-shadow:0 40px 100px rgba(0,0,0,.6);animation:rise .45s ease both;max-height:90vh;overflow:auto}
+.sheet h3{font-size:1.6rem;font-weight:900;margin-bottom:1rem}
+label{font-weight:700;display:grid;gap:.35rem;margin-bottom:1rem}
+input,select{font-family:inherit;font-size:1rem;padding:.8rem 1.05rem;border:1.5px solid var(--line);border-radius:14px;background:rgba(0,0,0,.35);color:var(--ink);width:100%}
+.line-item{display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px dashed var(--line);color:var(--muted)}
+.line-item b{color:var(--ink)}
+.total{display:flex;justify-content:space-between;font-family:Cairo;font-weight:900;font-size:1.25rem;margin:1rem 0;color:var(--gold)}
+.okmsg{display:none;background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.55);color:#86efac;border-radius:16px;padding:1rem;font-weight:800;text-align:center;margin-top:1rem}
+footer{text-align:center;color:var(--muted);padding:3rem 1rem;border-top:1px solid var(--line);margin-top:2rem}
+footer a{color:var(--gold);font-weight:800}
+</style></head><body>
+<header><div class="wrap nav"><div class="logo">نكهة <span>✦</span></div><span class="badge">نموذج تجريبي من مشروعك</span><button class="btn" onclick="openModal('bookModal')">احجز طاولة</button></div></header>
+<div class="wrap">
+<div class="hero"><span class="emoji">🍽️</span><h1>طعم يليق بذوقك…<br><span>وتجربة تليق بضيوفك</span></h1>
+<p>هذا نموذج تجريبي لموقع مطعم من تصميم مشروعك: قائمة تفاعلية، سلة طلب، وحجز طاولات — جرّب كل شيء بنفسك.</p>
+<button class="btn" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">تصفح القائمة 👇</button></div>
+
+<section id="menu"><h2>قائمتنا <span style="color:var(--gold)">الفاخرة</span></h2><p class="sub">اختر التصنيف، وأضف أطباقك للسلة</p>
+<div class="cats" id="cats"></div><div class="grid" id="dishes"></div></section>
+
+<section><h2>ليش <span style="color:var(--gold)">نكهة؟</span></h2><p class="sub">تفاصيل صغيرة تصنع فرقًا كبيرًا</p>
+<div class="grid">
+<div class="dish"><div class="pic">👨‍🍳</div><h3>طهاة محترفون</h3><p>أطباق تُحضَّر طازجة كل يوم بمكونات مختارة بعناية.</p></div>
+<div class="dish"><div class="pic">🛎️</div><h3>خدمة راقية</h3><p>استقبال يليق بضيوفك من أول لحظة حتى آخر لقمة.</p></div>
+<div class="dish"><div class="pic">📍</div><h3>موقع مميز</h3><p>قلب المدينة، ومواقف واسعة، وأجواء هادئة فاخرة.</p></div>
+</div></section>
+</div>
+<footer>نموذج تجريبي صممه <a href="index.html">مشروعك</a> — موقع مطعمك الحقيقي سيكون أجمل لأنه مصمم لهويتك ✨</footer>
+
+<div class="cartbar"><button class="btn" id="cartBtn" onclick="openCart()">🛒 السلة (0) — 0 ر.س</button></div>
+
+<div class="modal" id="cartModal"><div class="sheet"><h3>🛒 سلة طلبك</h3><div id="cartItems"></div>
+<div class="total"><span>المجموع</span><span id="cartTotal">0 ر.س</span></div>
+<button class="btn" style="width:100%" onclick="checkout()">إتمام الطلب ✅</button>
+<button class="btn ghost" style="width:100%;margin-top:.7rem" onclick="closeModal('cartModal')">متابعة التصفح</button>
+<div class="okmsg" id="cartOk">تم استلام طلبك التجريبي 🎉 هكذا سيصل طلب عميلك الحقيقي مباشرة.</div></div></div>
+
+<div class="modal" id="bookModal"><div class="sheet"><h3>🪑 حجز طاولة</h3>
+<label>الاسم<input id="bName" placeholder="اسمك الكريم"></label>
+<label>عدد الضيوف<select id="bGuests"><option>2</option><option>3</option><option>4</option><option>6</option><option>8+</option></select></label>
+<label>الوقت<select id="bTime"><option>6:00 مساءً</option><option>7:30 مساءً</option><option>9:00 مساءً</option><option>10:30 مساءً</option></select></label>
+<button class="btn" style="width:100%" onclick="book()">تأكيد الحجز ✨</button>
+<button class="btn ghost" style="width:100%;margin-top:.7rem" onclick="closeModal('bookModal')">إلغاء</button>
+<div class="okmsg" id="bookOk"></div></div></div>
+
+<script>
+var MENU=[
+ {cat:"رئيسية",name:"ستيك لحم فاخر",desc:"قطعة مختارة بصوص الفلفل الأسود وخضار مشوية",price:145,emoji:"🥩"},
+ {cat:"رئيسية",name:"سلمون مشوي",desc:"سلمون طازج بليمون وأعشاب مع أرز بري",price:118,emoji:"🐟"},
+ {cat:"رئيسية",name:"باستا الكمأة",desc:"باستا طازجة بكريمة الكمأة السوداء وبارميزان",price:89,emoji:"🍝"},
+ {cat:"رئيسية",name:"دجاج بالزبدة",desc:"دجاج متبل بصوص كريمي غني وخبز نان",price:72,emoji:"🍗"},
+ {cat:"مقبلات",name:"شوربة الفطر",desc:"فطر بري بكريمة خفيفة وزيت الكمأة",price:38,emoji:"🍲"},
+ {cat:"مقبلات",name:"سلطة سيزر",desc:"خس روماني وبارميزان وصوص سيزر الأصلي",price:42,emoji:"🥗"},
+ {cat:"مقبلات",name:"روبيان مقرمش",desc:"روبيان ذهبي بصوص حار حلو",price:58,emoji:"🍤"},
+ {cat:"حلويات",name:"تشيز كيك التوت",desc:"قاعدة بسكويت وطبقة توت طازجة",price:36,emoji:"🍰"},
+ {cat:"حلويات",name:"أم علي بالمكسرات",desc:"الكلاسيكية الشهيرة بقشطة ومكسرات محمصة",price:34,emoji:"🍨"},
+ {cat:"مشروبات",name:"موهيتو التوت",desc:"منعش بالنعناع الطازج والتوت البري",price:28,emoji:"🍹"},
+ {cat:"مشروبات",name:"قهوة عربية",desc:"تُقدَّم مع تمر سكري فاخر",price:22,emoji:"☕"},
+ {cat:"مشروبات",name:"عصير برتقال طازج",desc:"يُعصر لحظة الطلب",price:24,emoji:"🍊"}
+];
+var cart={},cats=["الكل","رئيسية","مقبلات","حلويات","مشروبات"],active="الكل";
+function renderCats(){document.getElementById("cats").innerHTML=cats.map(function(c){return '<button class="cat'+(c===active?" on":"")+'" onclick="setCat(\''+c+'\')">'+c+"</button>"}).join("")}
+function setCat(c){active=c;renderCats();renderDishes()}
+function renderDishes(){
+ var list=MENU.filter(function(d){return active==="الكل"||d.cat===active});
+ document.getElementById("dishes").innerHTML=list.map(function(d,i){
+  var idx=MENU.indexOf(d);
+  return '<div class="dish" style="animation-delay:'+(i*0.07)+'s"><div class="pic">'+d.emoji+'</div><h3>'+d.name+'</h3><p>'+d.desc+'</p><div class="row"><span class="price">'+d.price+' ر.س</span><button class="add" onclick="addToCart('+idx+')">أضف +</button></div></div>';
+ }).join("");
+}
+function cartCount(){return Object.values(cart).reduce(function(a,b){return a+b},0)}
+function cartSum(){return Object.keys(cart).reduce(function(s,k){return s+MENU[k].price*cart[k]},0)}
+function addToCart(i){cart[i]=(cart[i]||0)+1;updateCartBtn()}
+function updateCartBtn(){document.getElementById("cartBtn").textContent="🛒 السلة ("+cartCount()+") — "+cartSum()+" ر.س"}
+function openModal(id){document.getElementById(id).classList.add("open")}
+function closeModal(id){document.getElementById(id).classList.remove("open")}
+function openCart(){
+ var keys=Object.keys(cart);
+ document.getElementById("cartItems").innerHTML=keys.length?keys.map(function(k){
+  return '<div class="line-item"><span>'+MENU[k].emoji+" "+MENU[k].name+" × "+cart[k]+'</span><b>'+(MENU[k].price*cart[k])+' ر.س</b></div>';
+ }).join(""):'<p style="color:var(--muted);text-align:center">سلتك فارغة، أضف شيئًا لذيذًا 😋</p>';
+ document.getElementById("cartTotal").textContent=cartSum()+" ر.س";
+ document.getElementById("cartOk").style.display="none";
+ openModal("cartModal");
+}
+function checkout(){
+ if(!cartCount())return;
+ document.getElementById("cartOk").style.display="block";
+ cart={};updateCartBtn();
+}
+function book(){
+ var n=document.getElementById("bName").value.trim()||"ضيفنا العزيز";
+ var ok=document.getElementById("bookOk");
+ ok.textContent="تم حجز طاولتك يا "+n+" 🎉 "+document.getElementById("bGuests").value+" ضيوف، الساعة "+document.getElementById("bTime").value+" — هكذا سيحجز عملاؤك في موقعك الحقيقي.";
+ ok.style.display="block";
+}
+document.querySelectorAll(".modal").forEach(function(m){m.addEventListener("click",function(e){if(e.target===m)m.classList.remove("open")})});
+renderCats();renderDishes();updateCartBtn();
+</script><nav style="position:fixed;bottom:0;inset-inline:0;z-index:60;background:rgba(8,8,22,.92);backdrop-filter:blur(18px);border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-around;padding:.55rem .4rem calc(.55rem + env(safe-area-inset-bottom));font-family:'IBM Plex Sans Arabic',sans-serif">
+<a href="index.html" style="display:flex;flex-direction:column;align-items:center;color:#a7b0d4;text-decoration:none;font-weight:800;font-size:.92rem;padding:.35rem 1.4rem"><span style="font-size:1.45rem;line-height:1.2">🏠</span>الرئيسية</a>
+<a href="orders.html" style="display:flex;flex-direction:column;align-items:center;color:#a7b0d4;text-decoration:none;font-weight:800;font-size:.92rem;padding:.35rem 1.4rem"><span style="font-size:1.45rem;line-height:1.2">📦</span>الطلبات</a>
+<a href="account.html" style="display:flex;flex-direction:column;align-items:center;color:#a7b0d4;text-decoration:none;font-weight:800;font-size:.92rem;padding:.35rem 1.4rem"><span style="font-size:1.45rem;line-height:1.2">👤</span>الحساب</a>
+</nav>
+</body></html>

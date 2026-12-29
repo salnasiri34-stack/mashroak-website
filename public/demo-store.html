@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لمسة | نموذج متجر تجريبي — مشروعك</title><link rel="icon" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050914;--ink:#eef4ff;--muted:#9db4d8;--blue:#3b82f6;--cyan:#22d3ee;--violet:#8b5cf6;--line:rgba(255,255,255,.11);--glass:rgba(255,255,255,.05)}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:"IBM Plex Sans Arabic",sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(59,130,246,.34),transparent 60%),radial-gradient(800px 480px at 5% 15%,rgba(139,92,246,.26),transparent 60%),var(--bg);color:var(--ink);line-height:1.85;overflow-x:hidden;padding-bottom:96px}
+h1,h2,h3{font-family:Cairo}.wrap{max-width:1150px;margin:auto;padding:0 1.2rem}
+header{position:sticky;top:0;z-index:20;background:rgba(5,9,20,.75);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:.9rem 0;gap:1rem;flex-wrap:wrap}
+.logo{font-family:Cairo;font-size:1.9rem;font-weight:900}.logo span{background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.badge{background:rgba(34,211,238,.13);border:1px solid rgba(34,211,238,.5);color:var(--cyan);border-radius:999px;padding:.15rem 1rem;font-weight:800;font-size:.88rem}
+.btn{background:linear-gradient(120deg,var(--blue),var(--violet));color:#fff;border:0;border-radius:999px;padding:.8rem 1.9rem;font-weight:900;font-family:inherit;font-size:1rem;cursor:pointer;box-shadow:0 12px 34px rgba(59,130,246,.45);transition:transform .25s}
+.btn:hover{transform:translateY(-3px)}.btn.ghost{background:var(--glass);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.hero{text-align:center;padding:4.5rem 0 2.5rem}
+.hero .emoji{font-size:4.2rem;animation:floaty 5s ease-in-out infinite;display:inline-block}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.hero h1{font-size:clamp(2.4rem,6.5vw,4.4rem);font-weight:900;line-height:1.35}
+.hero h1 span{background:linear-gradient(90deg,var(--cyan),var(--blue),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:620px;margin:1rem auto 2rem;font-size:1.12rem}
+section{padding:2.6rem 0}h2{text-align:center;font-size:2.2rem;font-weight:900}.sub{text-align:center;color:var(--muted);margin-bottom:2rem}
+.cats{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem}
+.cat{border:1.5px solid var(--line);background:var(--glass);color:var(--ink);border-radius:999px;padding:.55rem 1.5rem;font-family:inherit;font-weight:800;cursor:pointer;transition:all .25s}
+.cat.on{background:linear-gradient(120deg,var(--blue),var(--violet));color:#fff;border-color:transparent;box-shadow:0 10px 28px rgba(59,130,246,.5)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.3rem}
+.prod{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:26px;padding:1.6rem;transition:transform .3s,border-color .3s;animation:rise .6s ease both;position:relative}
+.prod:hover{transform:translateY(-7px);border-color:rgba(34,211,238,.6)}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.prod .pic{font-size:3.6rem;text-align:center;background:radial-gradient(circle at 50% 40%,rgba(59,130,246,.32),rgba(255,255,255,.03) 70%);border-radius:20px;padding:1.5rem 0;margin-bottom:1rem}
+.prod .off{position:absolute;top:14px;inset-inline-start:14px;background:linear-gradient(120deg,#ec4899,#f43f5e);color:#fff;font-weight:900;font-size:.82rem;border-radius:999px;padding:.1rem .8rem}
+.prod h3{font-size:1.28rem;font-weight:800}.prod p{color:var(--muted);font-size:.96rem}
+.stars{color:#f5c451;letter-spacing:2px}
+.prod .row{display:flex;justify-content:space-between;align-items:center;margin-top:1rem}
+.price{font-family:Cairo;font-weight:900;font-size:1.32rem;color:var(--cyan)}
+.price s{color:var(--muted);font-size:.95rem;font-weight:600}
+.add{background:linear-gradient(120deg,var(--blue),var(--violet));border:0;color:#fff;font-weight:900;border-radius:999px;padding:.5rem 1.35rem;cursor:pointer;font-family:inherit;transition:transform .2s}
+.add:hover{transform:scale(1.07)}
+.cartbar{position:fixed;bottom:18px;inset-inline:0;display:flex;justify-content:center;z-index:30;pointer-events:none}
+.cartbar button{pointer-events:auto}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:50;padding:1rem}
+.modal.open{display:flex}
+.sheet{background:linear-gradient(165deg,#0d1830,#070d1d);border:1px solid rgba(59,130,246,.45);border-radius:28px;padding:2.2rem;max-width:480px;width:100%;box-shadow:0 40px 100px rgba(0,0,0,.6);animation:rise .45s ease both;max-height:90vh;overflow:auto}
+.sheet h3{font-size:1.6rem;font-weight:900;margin-bottom:1rem}
+.line-item{display:flex;justify-content:space-between;align-items:center;padding:.55rem 0;border-bottom:1px dashed var(--line);color:var(--muted)}
+.line-item b{color:var(--ink)}
+.qty{display:inline-flex;gap:.55rem;align-items:center}
+.qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--ink);cursor:pointer;font-weight:900}
+.total{display:flex;justify-content:space-between;font-family:Cairo;font-weight:900;font-size:1.25rem;margin:1rem 0;color:var(--cyan)}
+.okmsg{display:none;background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.55);color:#86efac;border-radius:16px;padding:1rem;font-weight:800;text-align:center;margin-top:1rem}
+footer{text-align:center;color:var(--muted);padding:3rem 1rem;border-top:1px solid var(--line);margin-top:2rem}
+footer a{color:var(--cyan);font-weight:800}
+</style></head><body>
+<header><div class="wrap nav"><div class="logo">لمسة <span>✦</span></div><span class="badge">نموذج تجريبي من مشروعك</span><button class="btn" onclick="openCart()">🛒 السلة <span id="cartN">(0)</span></button></div></header>
+<div class="wrap">
+<div class="hero"><span class="emoji">🛍️</span><h1>تسوّق يليق بذوقك…<br><span>ومتجر يبيع وانت نايم</span></h1>
+<p>هذا نموذج تجريبي لمتجر إلكتروني من تصميم مشروعك: منتجات بتصنيفات، سلة شراء، وإتمام طلب — جرّب كل شيء بنفسك.</p>
+<button class="btn" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">تصفح المنتجات 👇</button></div>
+
+<section id="shop"><h2>منتجاتنا <span style="color:var(--cyan)">المميزة</span></h2><p class="sub">اختر التصنيف، وأضف ما يعجبك للسلة</p>
+<div class="cats" id="cats"></div><div class="grid" id="prods"></div></section>
+
+<section><h2>ليش <span style="color:var(--cyan)">لمسة؟</span></h2><p class="sub">تجربة شراء مصممة لتقنع وتُسعد</p>
+<div class="grid">
+<div class="prod"><div class="pic">🚚</div><h3>شحن سريع</h3><p>توصيل لبابك خلال ٢٤–٤٨ ساعة داخل المملكة.</p></div>
+<div class="prod"><div class="pic">🔒</div><h3>دفع آمن</h3><p>مدى، Apple Pay، وبطاقات — بتشفير كامل.</p></div>
+<div class="prod"><div class="pic">↩️</div><h3>إرجاع سهل</h3><p>استبدال وإرجاع خلال ١٤ يوم بدون أسئلة.</p></div>
+</div></section>
+</div>
+<footer>نموذج تجريبي صممه <a href="index.html">مشروعك</a> — متجرك الحقيقي سيكون أجمل لأنه مصمم لهويتك ✨</footer>
+
+<div class="cartbar"><button class="btn" id="cartBtn" onclick="openCart()">🛒 السلة (0) — 0 ر.س</button></div>
+
+<div class="modal" id="cartModal"><div class="sheet"><h3>🛒 سلة التسوق</h3><div id="cartItems"></div>
+<div class="total"><span>المجموع</span><span id="cartTotal">0 ر.س</span></div>
+<button class="btn" style="width:100%" onclick="checkout()">إتمام الطلب والدفع ✅</button>
+<button class="btn ghost" style="width:100%;margin-top:.7rem" onclick="closeModal()">متابعة التسوق</button>
+<div class="okmsg" id="cartOk">تم استلام طلبك التجريبي 🎉 هكذا سيصلك طلب عميلك الحقيقي في لوحة تحكم متجرك.</div></div></div>
+
+<script>
+var PRODUCTS=[
+ {cat:"عطور",name:"عطر العود الملكي",desc:"عود كمبودي فاخر بثبات يدوم طوال اليوم",price:349,was:449,emoji:"🧴",stars:5},
+ {cat:"عطور",name:"مسك الطهارة",desc:"مسك نقي برائحة نظافة تدوم",price:129,was:0,emoji:"✨",stars:5},
+ {cat:"عطور",name:"عطر الورد الطائفي",desc:"ورد طائفي أصيل بلمسة عصرية",price:279,was:329,emoji:"🌹",stars:4},
+ {cat:"ساعات",name:"ساعة كلاسيك جلد",desc:"جلد طبيعي وزجاج مقاوم للخدش",price:599,was:749,emoji:"⌚",stars:5},
+ {cat:"ساعات",name:"ساعة رياضية ذكية",desc:"تتبع نشاط ونبض ومكالمات بلوتوث",price:449,was:0,emoji:"🏃",stars:4},
+ {cat:"حقائب",name:"حقيبة جلد فاخرة",desc:"جلد بقري طبيعي صناعة يدوية",price:799,was:999,emoji:"👜",stars:5},
+ {cat:"حقائب",name:"محفظة جلد نحيفة",desc:"تصميم عملي بحماية RFID",price:149,was:0,emoji:"👛",stars:4},
+ {cat:"إكسسوارات",name:"نظارة شمسية",desc:"عدسات مستقطبة وإطار خفيف",price:229,was:299,emoji:"🕶️",stars:5},
+ {cat:"إكسسوارات",name:"سماعات لاسلكية",desc:"عزل ضوضاء وبطارية ٣٦ ساعة",price:379,was:0,emoji:"🎧",stars:5}
+];
+var cart={},cats=["الكل","عطور","ساعات","حقائب","إكسسوارات"],active="الكل";
+function renderCats(){document.getElementById("cats").innerHTML=cats.map(function(c){return '<button class="cat'+(c===active?" on":"")+'" onclick="setCat(\''+c+'\')">'+c+"</button>"}).join("")}
+function setCat(c){active=c;renderCats();renderProds()}
+function stars(n){return "★".repeat(n)+"☆".repeat(5-n)}
+function renderProds(){
+ var list=PRODUCTS.filter(function(p){return active==="الكل"||p.cat===active});
+ document.getElementById("prods").innerHTML=list.map(function(p,i){
+  var idx=PRODUCTS.indexOf(p);
+  var off=p.was?'<span class="off">خصم '+Math.round((1-p.price/p.was)*100)+'%</span>':"";
+  return '<div class="prod" style="animation-delay:'+(i*0.07)+'s">'+off+'<div class="pic">'+p.emoji+'</div><h3>'+p.name+'</h3><div class="stars">'+stars(p.stars)+'</div><p>'+p.desc+'</p><div class="row"><span class="price">'+p.price+' ر.س'+(p.was?' <s>'+p.was+'</s>':"")+'</span><button class="add" onclick="addToCart('+idx+')">أضف +</button></div></div>';
+ }).join("");
+}
+function cartCount(){return Object.values(cart).reduce(function(a,b){return a+b},0)}
+function cartSum(){return Object.keys(cart).reduce(function(s,k){return s+PRODUCTS[k].price*cart[k]},0)}
+function addToCart(i){cart[i]=(cart[i]||0)+1;updateCartBtn()}
+function changeQty(i,d){cart[i]+=d;if(cart[i]<=0)delete cart[i];updateCartBtn();openCart(true)}
+function updateCartBtn(){
+ document.getElementById("cartBtn").textContent="🛒 السلة ("+cartCount()+") — "+cartSum()+" ر.س";
+ document.getElementById("cartN").textContent="("+cartCount()+")";
+}
+function closeModal(){document.getElementById("cartModal").classList.remove("open")}
+function openCart(keep){
+ var keys=Object.keys(cart);
+ document.getElementById("cartItems").innerHTML=keys.length?keys.map(function(k){
+  return '<div class="line-item"><span>'+PRODUCTS[k].emoji+" "+PRODUCTS[k].name+'</span><span class="qty"><button onclick="changeQty('+k+',-1)">−</button><b>'+cart[k]+'</b><button onclick="changeQty('+k+',1)">+</button></span><b>'+(PRODUCTS[k].price*cart[k])+' ر.س</b></div>';
+ }).join(""):'<p style="color:var(--muted);text-align:center">سلتك فارغة، أضف شيئًا يعجبك 🛍️</p>';
+ document.getElementById("cartTotal").textContent=cartSum()+" ر.س";
+ if(!keep)document.getElementById("cartOk").style.display="none";
+ document.getElementById("cartModal").classList.add("open");
+}
+function checkout(){
+ if(!cartCount())return;
+ document.getElementById("cartOk").style.display="block";
+ cart={};updateCartBtn();
+}
+document.getElementById("cartModal").addEventListener("click",function(e){if(e.target===this)closeModal()});
+renderCats();renderProds();updateCartBtn();
+</script><nav style="position:fixed;bottom:0;inset-inline:0;z-index:60;background:rgba(8,8,22,.92);backdrop-filter:blur(18px);border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-around;padding:.55rem .4rem calc(.55rem + env(safe-area-inset-bottom));font-family:'IBM Plex Sans Arabic',sans-serif">
+<a href="index.html" style="display:flex;flex-direction:column;align-items:center;color:#a7b0d4;text-decoration:none;font-weight:800;font-size:.92rem;padding:.35rem 1.4rem"><span style="font-size:1.45rem;line-height:1.2">🏠</span>الرئيسية</a>
+<a href="orders.html" style="display:flex;flex-direction:column;align-items:center;color:#a7b0d4;text-decoration:none;font-weight:800;font-size:.92rem;padding:.35rem 1.4rem"><span style="font-size:1.45rem;line-height:1.2">📦</span>الطلبات</a>
+<a href="account.html" style="display:flex;flex-direction:column;align-items:center;color:#a7b0d4;text-decoration:none;font-weight:800;font-size:.92rem;padding:.35rem 1.4rem"><span style="font-size:1.45rem;line-height:1.2">👤</span>الحساب</a>
+</nav>
+</body></html>

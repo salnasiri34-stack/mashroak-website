@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حسابي | مشروعك</title><link rel="icon" href="favicon.png"><link rel="stylesheet" href="app.css">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head><body>
+<header><div class="wrap nav"><img src="logo.png" alt="شعار مشروعك"><span class="logo">مشروعك</span></div></header>
+<div class="wrap page">
+<h1>حسابي 👤</h1>
+<p class="sub" id="subText">سجّل دخولك عشان تطلب موقعك وتتابع طلباتك وتتواصل معنا من داخل الموقع.</p>
+
+<div class="card" id="authCard">
+  <div class="tabs">
+    <button class="tab on" id="tabLogin" type="button">تسجيل الدخول</button>
+    <button class="tab" id="tabRegister" type="button">حساب جديد</button>
+  </div>
+  <form id="authForm">
+    <label id="nameWrap" style="display:none">الاسم الكامل<input id="aName" autocomplete="name" placeholder="اسمك الكريم"></label>
+    <label>البريد الإلكتروني<input id="aEmail" type="email" required autocomplete="email" placeholder="example@mail.com" dir="ltr" style="text-align:left"></label>
+    <label>كلمة المرور<input id="aPass" type="password" required autocomplete="current-password" placeholder="٦ أحرف على الأقل" dir="ltr" style="text-align:left"></label>
+    <button class="btn full" type="submit" id="authBtn">دخول ✨</button>
+  </form>
+  <button class="btn ghost full" id="resetBtn" type="button" style="margin-top:.8rem">نسيت كلمة المرور؟ أرسل لي رابط استعادة</button>
+  <div class="msg" id="authMsg"></div>
+</div>
+
+<div class="card" id="profileCard" style="display:none;text-align:center">
+  <div style="font-size:3.6rem">🎉</div>
+  <h2 id="helloName" style="font-weight:900"></h2>
+  <p style="color:var(--muted)" id="helloEmail" dir="ltr"></p>
+  <p style="margin:1rem 0">تصفحك وطلباتك محفوظة في حسابك، وتقدر تتابع حالة طلبك وتكلمنا من داخل الموقع.</p>
+  <a class="btn" href="orders.html">طلباتي 📦</a>
+  <a class="btn ghost" href="index.html#order">اطلب موقعًا جديدًا 🚀</a>
+  <button class="btn ghost" id="logoutBtn" type="button">تسجيل الخروج</button>
+  <div class="msg" id="profileMsg"></div>
+</div>
+</div>
+
+<nav class="bottomnav">
+  <a href="index.html"><span class="ic">🏠</span>الرئيسية</a>
+  <a href="orders.html"><span class="ic">📦</span>الطلبات</a>
+  <a href="account.html" class="on"><span class="ic">👤</span>الحساب</a>
+</nav>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="firebase-config.js?v=2"></script>
+<script>
+(function(){
+  "use strict";
+  var mode = "login";
+  var $ = function(id){ return document.getElementById(id); };
+  function showMsg(id, ok, text){ var m=$(id); m.className="msg "+(ok?"ok":"err"); m.textContent=text; }
+  function setMode(m){
+    mode = m;
+    $("tabLogin").classList.toggle("on", m==="login");
+    $("tabRegister").classList.toggle("on", m==="register");
+    $("nameWrap").style.display = m==="register" ? "grid" : "none";
+    $("authBtn").textContent = m==="register" ? "إنشاء الحساب ✨" : "دخول ✨";
+    $("aPass").autocomplete = m==="register" ? "new-password" : "current-password";
+  }
+  $("tabLogin").addEventListener("click", function(){ setMode("login"); });
+  $("tabRegister").addEventListener("click", function(){ setMode("register"); });
+  if (new URLSearchParams(location.search).get("mode") === "register") setMode("register");
+
+  if (!window.MASHROAK_FIREBASE_CONFIG || !window.firebase) {
+    showMsg("authMsg", false, "تعذر الاتصال بالخدمة، حدّث الصفحة وحاول مرة ثانية.");
+    return;
+  }
+  firebase.initializeApp(window.MASHROAK_FIREBASE_CONFIG);
+  var auth = firebase.auth();
+  auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(function(){});
+
+  function nextUrl(){
+    var n = new URLSearchParams(location.search).get("next");
+    return (n && /^[a-z0-9._\-#/]+$/i.test(n)) ? n : null;
+  }
+
+  auth.onAuthStateChanged(function(user){
+    if (user) {
+      var n = nextUrl();
+      if (n) { location.href = n; return; }
+      $("authCard").style.display = "none";
+      $("profileCard").style.display = "block";
+      $("helloName").textContent = "أهلًا " + (user.displayName || "بك في مشروعك") + " ✨";
+      $("helloEmail").textContent = user.email || "";
+      $("subText").textContent = "حسابك جاهز، وكل طلباتك وتواصلك معنا محفوظ هنا.";
+    } else {
+      $("authCard").style.display = "block";
+      $("profileCard").style.display = "none";
+    }
+  });
+
+  function friendly(e){
+    var c = (e && e.code) || "";
+    if (c.indexOf("email-already-in-use") >= 0) return "هذا البريد مسجل من قبل، جرّب تسجيل الدخول.";
+    if (c.indexOf("weak-password") >= 0) return "كلمة المرور قصيرة، اختر ٦ أحرف على الأقل.";
+    if (c.indexOf("invalid-email") >= 0) return "تأكد من صيغة البريد الإلكتروني.";
+    if (c.indexOf("wrong-password") >= 0 || c.indexOf("invalid-credential") >= 0 || c.indexOf("user-not-found") >= 0) return "البريد أو كلمة المرور غير صحيحة.";
+    if (c.indexOf("too-many-requests") >= 0) return "محاولات كثيرة، انتظر قليلًا ثم حاول.";
+    if (c.indexOf("network") >= 0) return "مشكلة اتصال، تأكد من الإنترنت وحاول.";
+    return "صار خطأ، حاول مرة ثانية.";
+  }
+
+  $("authForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var email = $("aEmail").value.trim(), pass = $("aPass").value;
+    var btn = $("authBtn"); btn.disabled = true;
+    var done = function(){ btn.disabled = false; };
+    if (mode === "register") {
+      var name = $("aName").value.trim();
+      if (name.length < 2) { showMsg("authMsg", false, "اكتب اسمك الكامل."); done(); return; }
+      auth.createUserWithEmailAndPassword(email, pass).then(function(cred){
+        return cred.user.updateProfile({ displayName: name }).then(function(){
+          return cred.user.sendEmailVerification().catch(function(){});
+        });
+      }).then(function(){
+        showMsg("authMsg", true, "تم إنشاء حسابك 🎉 أرسلنا لك بريد توثيق، وتقدر تطلب الآن.");
+      }).catch(function(e){ showMsg("authMsg", false, friendly(e)); }).finally(done);
+    } else {
+      auth.signInWithEmailAndPassword(email, pass).then(function(){
+      }).catch(function(e){
+        showMsg("authMsg", false, friendly(e));
+      }).finally(done);
+    }
+  });
+
+  $("resetBtn").addEventListener("click", function(){
+    var email = $("aEmail").value.trim();
+    if (!email) { showMsg("authMsg", false, "اكتب بريدك أولًا ثم اضغط الاستعادة."); return; }
+    auth.sendPasswordResetEmail(email).then(function(){
+      showMsg("authMsg", true, "أرسلنا رابط استعادة كلمة المرور إلى بريدك 📩");
+    }).catch(function(e){ showMsg("authMsg", false, friendly(e)); });
+  });
+
+  $("logoutBtn").addEventListener("click", function(){ auth.signOut(); });
+})();
+</script></body></html>
