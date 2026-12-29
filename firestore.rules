@@ -44,7 +44,7 @@ service cloud.firestore {
         && request.resource.data.status in ['new','progress','done','cancelled'];
       allow delete: if isAdmin();
 
-      // محادثة داخل الطلب بين العميل وفريق سَطر.
+      // محادثة داخل الطلب بين العميل وفريق مشروعك.
       match /messages/{messageId} {
         function orderOwner() {
           return get(/databases/$(database)/documents/orders/$(orderId)).data.customerId;

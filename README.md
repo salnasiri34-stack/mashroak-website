@@ -1,6 +1,6 @@
-# موقع سَطر
+# موقع مشروعك
 
-موقع عربي (RTL) لمشروع **سَطر** لتصميم وبناء المواقع: مواقع مطاعم وكافيهات، متاجر إلكترونية، وواجهات مشاريع تخرج وجامعات. السعر حسب المميزات، والنماذج المعروضة تجريبية صريحة وليست أعمال عملاء.
+موقع عربي (RTL) لمشروع **مشروعك | Mashroak** لتصميم وبناء المواقع: مواقع مطاعم وكافيهات، متاجر إلكترونية، وواجهات مشاريع تخرج وجامعات. السعر حسب المميزات، والنماذج المعروضة تجريبية صريحة وليست أعمال عملاء.
 
 - الطلب عبر واتساب: ‎+966500919401‎
 - TikTok: ‏[@satr_38](https://www.tiktok.com/@satr_38)
@@ -8,7 +8,7 @@
 ## بنية المشروع
 
 ```
-satr-website/
+mashroak-website/
 ├── firebase.json          إعداد الاستضافة وقواعد Firestore
 ├── firestore.rules        قواعد الأمان
 └── public/
@@ -21,7 +21,7 @@ satr-website/
 
 ## خطوات النشر على Firebase
 
-1. أنشئ مشروعًا في [Firebase Console](https://console.firebase.google.com) (مثال: `satr-website`).
+1. أنشئ مشروعًا في [Firebase Console](https://console.firebase.google.com) (مثال: `mashroak-website`).
 2. من إعدادات المشروع ← «تطبيقاتك» أضف **تطبيق ويب**، وانسخ قيم `firebaseConfig`.
 3. الصق القيم في `public/firebase-config.js` بدل `null`.
 4. فعّل الخدمات:
@@ -46,9 +46,9 @@ satr-website/
 ```bash
 git init
 git add .
-git commit -m "موقع سَطر: صفحة رئيسية ولوحة إدارة"
+git commit -m "موقع مشروعك: صفحة رئيسية ولوحة إدارة"
 git branch -M main
-git remote add origin https://github.com/<اسم-المستخدم>/satr-website.git
+git remote add origin https://github.com/<اسم-المستخدم>/mashroak-website.git
 git push -u origin main
 ```
 
