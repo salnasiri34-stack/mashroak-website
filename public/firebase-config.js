@@ -1,4 +1,4 @@
-// إعداد Firebase لموقع سَطر — مشروع Satr (satr-d9bd7)
+// إعداد Firebase لموقع مشروعك (satr-d9bd7)
 window.MASHROAK_FIREBASE_CONFIG = {
   apiKey: "AIzaSyCgQMc_DgbxEqyUdvLqUls4AIBYQg_ArSU",
   authDomain: "satr-d9bd7.firebaseapp.com",
