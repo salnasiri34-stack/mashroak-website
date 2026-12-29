@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إدارة مشروعك</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05050f;--ink:#f4f4fb;--muted:#a5a8c3;--blue:#3b82f6;--violet:#8b5cf6;--pink:#ec4899;--cyan:#22d3ee;--line:rgba(255,255,255,.1);--glass:rgba(255,255,255,.05);--red:#ef4444}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(139,92,246,.3),transparent 60%),radial-gradient(800px 480px at 5% 10%,rgba(59,130,246,.22),transparent 60%),var(--bg);color:var(--ink);line-height:1.85;min-height:100vh}
+h2,.logo{font-family:"Cairo",sans-serif}
+.wrap{max-width:1080px;margin:auto;padding:2rem 1rem 3.5rem}
+.logo{font-size:2.2rem;font-weight:900;background:linear-gradient(90deg,#fff,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.8rem}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:26px;padding:2rem;box-shadow:0 30px 70px rgba(0,0,0,.45);margin-bottom:1.5rem;backdrop-filter:blur(10px)}
+.btn{display:inline-block;background:linear-gradient(120deg,var(--blue),var(--violet),var(--pink));color:#fff;padding:.7rem 1.7rem;border-radius:999px;font-weight:800;border:0;cursor:pointer;font-size:.98rem;font-family:inherit;box-shadow:0 10px 30px rgba(139,92,246,.4);transition:transform .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:var(--glass);color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.danger{background:var(--red);box-shadow:none}
+.btn.small{padding:.35rem 1rem;font-size:.87rem}
+label{font-weight:700;display:grid;gap:.4rem;margin-bottom:1.1rem}
+input,select,textarea{font-family:inherit;font-size:1rem;padding:.85rem 1.1rem;border:1.5px solid var(--line);border-radius:16px;width:100%;background:rgba(5,5,15,.55);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 4px rgba(139,92,246,.22)}
+select option{background:#0d0d22}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.1rem;margin-bottom:1.5rem}
+.stat{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:22px;padding:1.4rem;text-align:center}
+.stat b{font-family:"Cairo";font-size:2.3rem;font-weight:900;display:block;background:linear-gradient(90deg,#fff,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--muted);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{padding:.75rem .55rem;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th{color:var(--muted)}
+.badge{border-radius:999px;padding:.12rem .85rem;font-size:.82rem;font-weight:800;white-space:nowrap}
+.st-new{background:rgba(59,130,246,.2);color:#93c5fd}.st-progress{background:rgba(245,196,81,.18);color:#fcd34d}
+.st-done{background:rgba(34,197,94,.18);color:#86efac}.st-cancelled{background:rgba(239,68,68,.18);color:#fca5a5}
+.msg{border-radius:16px;padding:.95rem 1.2rem;display:none;font-weight:700;margin-bottom:1.1rem}
+.msg.ok{display:block;background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.5);color:#86efac}
+.msg.err{display:block;background:rgba(239,68,68,.13);border:1px solid rgba(239,68,68,.5);color:#fca5a5}
+.muted{color:var(--muted)}
+a{color:var(--cyan)}
+code{background:rgba(255,255,255,.09);padding:.1rem .5rem;border-radius:7px;direction:ltr;display:inline-block}
+ol{padding-right:1.4rem}
+.hidden{display:none!important}
+.row-actions{display:flex;gap:.4rem;flex-wrap:wrap}
+select.status{width:auto;padding:.35rem .7rem;font-size:.88rem}
+@media(max-width:700px){table{font-size:.85rem}th:nth-child(5),td:nth-child(5){display:none}.card{padding:1.4rem}}
+.admintabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:0 0 1rem}
+.admintabs button{font-family:inherit;font-weight:800;color:#a5a8c3;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:999px;padding:.55rem 1.3rem;cursor:pointer}
+.admintabs button.on{color:#fff;background:linear-gradient(120deg,#3b82f6,#8b5cf6,#ec4899);border-color:transparent}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div style="display:flex;align-items:center;gap:.8rem"><img src="logo-light.png" alt="شعار مشروعك" style="width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 8px 22px rgba(99,102,241,.55))"><span class="logo">مشروعك</span> <b>لوحة الإدارة</b></div>
+    <div>
+      <span class="muted" id="userEmail"></span>
+      <button class="btn ghost small hidden" id="logoutBtn">تسجيل الخروج</button>
+      <a class="btn ghost small" href="index.html" style="text-decoration:none">عرض الموقع</a>
+    </div>
+  </div>
+
+  <div class="msg" id="msg"></div>
+
+  <!-- رسالة الإعداد عند غياب Firebase -->
+  <div class="card hidden" id="setupCard">
+    <h2>⚙️ الإدارة تحتاج إعداد Firebase أولًا</h2>
+    <p class="muted">الموقع يعمل الآن بوضع واتساب فقط. لتفعيل الطلبات ولوحة الإدارة:</p>
+    <ol>
+      <li>أنشئ مشروعًا في <a href="https://console.firebase.google.com" target="_blank" rel="noopener">Firebase Console</a> وأضف تطبيق ويب.</li>
+      <li>انسخ قيم <code>firebaseConfig</code> والصقها في ملف <code>public/firebase-config.js</code> بدل <code>null</code>.</li>
+      <li>فعّل <b>Firestore Database</b> و<b>Authentication</b> (بريد/كلمة مرور)، وأنشئ مستخدم الإدارة.</li>
+      <li>انشر الموقع وقواعد الأمان: <code>firebase deploy</code></li>
+    </ol>
+    <p class="muted">التفاصيل الكاملة في ملف README.md مع المشروع.</p>
+  </div>
+
+  <!-- تسجيل الدخول -->
+  <form class="card hidden" id="loginCard" style="max-width:460px;margin:auto">
+    <h2 style="margin-bottom:1rem">تسجيل دخول الإدارة</h2>
+    <label>البريد الإلكتروني
+      <input id="loginEmail" type="email" required dir="ltr" style="text-align:right" autocomplete="username">
+    </label>
+    <label>كلمة المرور
+      <input id="loginPass" type="password" required dir="ltr" style="text-align:right" autocomplete="current-password">
+    </label>
+    <button class="btn" type="submit" id="loginBtn" style="width:100%">دخول</button>
+  </form>
+
+  <!-- لوحة الإدارة -->
+  <div class="hidden" id="panel">
+    <div class="stats">
+      <div class="stat"><b id="statTotal">0</b><span>كل الطلبات</span></div>
+      <div class="stat"><b id="statNew">0</b><span>طلبات جديدة</span></div>
+      <div class="stat"><b id="statProgress">0</b><span>قيد التنفيذ</span></div>
+      <div class="stat"><b id="statDone">0</b><span>مكتملة</span></div>
+    </div>
+
+    <nav class="admintabs" id="adminTabs">
+      <button type="button" data-atab="orders" class="on">📦 الطلبات</button>
+      <button type="button" data-atab="customers">👥 العملاء</button>
+      <button type="button" data-atab="content">✏️ محتوى الموقع</button>
+      <button type="button" data-atab="notify">🔔 إرسال إشعار</button>
+    </nav>
+    <div class="card" data-apane="orders">
+      <h2 style="margin-bottom:1rem">الطلبات</h2>
+      <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>العميل</th><th>الجوال</th><th>النوع</th><th>المميزات</th><th>التفاصيل</th><th>التاريخ</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+        <tbody id="ordersBody"><tr><td colspan="8" class="muted">جارٍ التحميل…</td></tr></tbody>
+      </table>
+      </div>
+    </div>
+
+    <div class="card" id="chatCard" data-apane="orders" style="display:none">
+      <h2 id="chatTitle" style="margin-bottom:1rem">💬 المحادثة</h2>
+      <div id="chatMsgs" style="display:flex;flex-direction:column;gap:.55rem;max-height:380px;overflow-y:auto;padding:.4rem .2rem;margin-bottom:1rem"></div>
+      <form id="chatForm" style="display:flex;gap:.6rem">
+        <input id="chatInput" placeholder="اكتب رسالتك للعميل…" maxlength="1000" autocomplete="off" style="flex:1">
+        <button class="btn" type="submit">إرسال</button>
+      </form>
+    </div>
+
+    <div class="card" data-apane="customers" style="display:none">
+      <h2 style="margin-bottom:1rem">العملاء المسجلون</h2>
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th>الاسم</th><th>الجوال</th><th>البريد</th><th>تاريخ التسجيل</th></tr></thead>
+        <tbody id="customersBody"><tr><td colspan="4" class="muted">جارٍ التحميل…</td></tr></tbody>
+      </table></div>
+    </div>
+    <form class="card" id="notifyForm" data-apane="notify" style="display:none">
+      <h2 style="margin-bottom:1rem">🔔 إرسال إشعار للعملاء</h2>
+      <label>عنوان الإشعار<input id="nTitle" required maxlength="80" placeholder="مثال: عرض جديد في مشروعك 🎉"></label>
+      <label>نص الإشعار<textarea id="nBody" required rows="3" maxlength="240" placeholder="اكتب رسالتك للعملاء…"></textarea></label>
+      <button class="btn" type="submit">إرسال الإشعار الآن 🔔</button>
+      <div class="msg" id="notifyMsg"></div>
+      <p class="muted" style="margin-top:.8rem">يوصل الإشعار لكل عميل فعّل إشعارات المتصفح من موقع مشروعك.</p>
+    </form>
+    <form class="card" id="settingsForm" data-apane="content" style="display:none">
+      <h2 style="margin-bottom:1rem">محتوى الموقع الأساسي</h2>
+      <label>العنوان الرئيسي
+        <input id="sTitle" maxlength="120" placeholder="نحوّل فكرتك إلى موقع متكامل ⚡">
+      </label>
+      <label>الوصف تحت العنوان
+        <textarea id="sDesc" rows="3" maxlength="400"></textarea>
+      </label>
+      <label>رقم واتساب الطلب (بصيغة دولية بدون +)
+        <input id="sWhatsapp" dir="ltr" style="text-align:right" placeholder="966500919401" pattern="[0-9]{9,15}">
+      </label>
+      <label>إعلان علوي (اتركه فارغًا لإخفائه)
+        <input id="sAnnouncement" maxlength="160" placeholder="مثال: خصم الافتتاح لفترة محدودة">
+      </label>
+      <button class="btn" type="submit">حفظ المحتوى</button>
+    </form>
+  </div>
+</div>
+
+<script src="firebase-config.js?v=2"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var STATUS = { "new":"جديد", "progress":"قيد التنفيذ", "done":"مكتمل", "cancelled":"ملغي" };
+
+  function showMsg(ok, text){
+    var m = $("msg");
+    m.className = "msg " + (ok ? "ok" : "err");
+    m.textContent = text;
+    if (ok) setTimeout(function(){ m.className = "msg"; }, 4000);
+  }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  if (!window.MASHROAK_FIREBASE_CONFIG || !window.firebase) {
+    $("setupCard").classList.remove("hidden");
+    return;
+  }
+
+  var auth, db;
+  try {
+    firebase.initializeApp(window.MASHROAK_FIREBASE_CONFIG);
+    auth = firebase.auth();
+    db = firebase.firestore();
+  } catch(e) {
+    $("setupCard").classList.remove("hidden");
+    showMsg(false, "تعذرت تهيئة Firebase، تأكد من قيم الإعداد في firebase-config.js");
+    return;
+  }
+
+  var unsubOrders = null;
+
+  auth.onAuthStateChanged(function(user){
+    if (user) {
+      $("loginCard").classList.add("hidden");
+      $("panel").classList.remove("hidden");
+      $("logoutBtn").classList.remove("hidden");
+      $("userEmail").textContent = user.email || "";
+      loadOrders();
+      loadSettings();
+    } else {
+      $("panel").classList.add("hidden");
+      $("logoutBtn").classList.add("hidden");
+      $("userEmail").textContent = "";
+      $("loginCard").classList.remove("hidden");
+      if (unsubOrders) { unsubOrders(); unsubOrders = null; }
+    }
+  });
+
+  $("loginCard").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var btn = $("loginBtn");
+    btn.disabled = true; btn.textContent = "جارٍ الدخول…";
+    auth.signInWithEmailAndPassword($("loginEmail").value.trim(), $("loginPass").value)
+      .catch(function(){ showMsg(false, "بيانات الدخول غير صحيحة، تأكد من البريد وكلمة المرور."); })
+      .finally(function(){ btn.disabled = false; btn.textContent = "دخول"; });
+  });
+
+  $("logoutBtn").addEventListener("click", function(){ auth.signOut(); });
+
+  function loadOrders(){
+    if (unsubOrders) unsubOrders();
+    unsubOrders = db.collection("orders").orderBy("createdAt", "desc")
+      .onSnapshot(function(snap){
+        var counts = { total:0, "new":0, progress:0, done:0 };
+        var html = "";
+        snap.forEach(function(doc){
+          var o = doc.data() || {};
+          counts.total++;
+          if (counts[o.status] !== undefined) counts[o.status]++;
+          var date = o.createdAt && o.createdAt.toDate
+            ? o.createdAt.toDate().toLocaleDateString("ar-SA") : "—";
+          var options = Object.keys(STATUS).map(function(k){
+            return '<option value="' + k + '"' + (o.status === k ? " selected" : "") + ">" + STATUS[k] + "</option>";
+          }).join("");
+          html += "<tr>" +
+            "<td><b>" + esc(o.name) + "</b></td>" +
+            '<td dir="ltr" style="text-align:right">' + esc(o.phone) + "</td>" +
+            "<td>" + esc(o.type) + "</td>" +
+            "<td>" + esc((o.features || []).join("، ") || "—") + "</td>" +
+            "<td>" + esc(o.details || "—") + "</td>" +
+            "<td>" + esc(date) + "</td>" +
+            '<td><span class="badge st-' + esc(o.status || "new") + '">' + esc(STATUS[o.status] || o.status || "جديد") + "</span></td>" +
+            '<td><div class="row-actions">' +
+              '<select class="status" data-id="' + doc.id + '">' + options + "</select>" +
+              '<label style="font-size:.85rem">التسليم المتوقع<input type="date" data-exp="' + doc.id + '" value="' + (o.expectedDelivery && o.expectedDelivery.toDate ? o.expectedDelivery.toDate().toISOString().slice(0,10) : "") + '"></label>' +
+              '<div style="display:flex;gap:.35rem;flex-wrap:wrap">' +
+              [3,7,14,30].map(function(d){ return '<button type="button" class="btn ghost small" data-days="' + d + '" data-order="' + doc.id + '">بعد ' + (d===7?'أسبوع':d===14?'أسبوعين':d===30?'شهر':d+' أيام') + '</button>'; }).join("") +
+              '</div>' +
+              '<label style="font-size:.85rem">السعر (ر.س)<input type="number" min="0" data-price="' + doc.id + '" value="' + (o.quotePrice || "") + '" placeholder="حدد السعر"></label>' +
+              '<button class="btn small" data-chat="' + doc.id + '" data-name="' + esc(o.name) + '">💬 محادثة</button>' +
+              '<button class="btn danger small" data-del="' + doc.id + '">حذف</button>' +
+            "</div></td></tr>";
+        });
+        $("ordersBody").innerHTML = html ||
+          '<tr><td colspan="8" class="muted">لا توجد طلبات بعد. أول طلب بيظهر هنا فور وصوله.</td></tr>';
+        $("statTotal").textContent = counts.total;
+        $("statNew").textContent = counts["new"];
+        $("statProgress").textContent = counts.progress;
+        $("statDone").textContent = counts.done;
+
+        $("ordersBody").querySelectorAll("select.status").forEach(function(sel){
+          sel.addEventListener("change", function(){
+            db.collection("orders").doc(sel.dataset.id)
+              .update({ status: sel.value })
+              .then(function(){ showMsg(true, "تم تحديث حالة الطلب."); })
+              .catch(function(){ showMsg(false, "تعذر تحديث الحالة."); });
+          });
+        });
+        $("ordersBody").querySelectorAll("[data-del]").forEach(function(btn){
+          btn.addEventListener("click", function(){
+            if (!confirm("حذف هذا الطلب نهائيًا؟")) return;
+            db.collection("orders").doc(btn.dataset.del).delete()
+              .then(function(){ showMsg(true, "تم حذف الطلب."); })
+              .catch(function(){ showMsg(false, "تعذر حذف الطلب."); });
+          });
+        });
+        $("ordersBody").querySelectorAll("[data-exp]").forEach(function(inp){
+          inp.addEventListener("change", function(){
+            if (!inp.value) return;
+            db.collection("orders").doc(inp.dataset.exp)
+              .update({ expectedDelivery: firebase.firestore.Timestamp.fromDate(new Date(inp.value + "T12:00:00")) })
+              .then(function(){ showMsg(true, "تم تحديد موعد التسليم المتوقع، وبيظهر للعميل في طلباته."); })
+              .catch(function(){ showMsg(false, "تعذر حفظ موعد التسليم."); });
+          });
+        });
+        $("ordersBody").querySelectorAll("[data-days]").forEach(function(btn){
+          btn.addEventListener("click", function(){
+            var d = new Date(); d.setDate(d.getDate() + parseInt(btn.dataset.days, 10)); d.setHours(12,0,0,0);
+            db.collection("orders").doc(btn.dataset.order)
+              .update({ expectedDelivery: firebase.firestore.Timestamp.fromDate(d) })
+              .then(function(){ showMsg(true, "تم تحديد موعد التسليم: " + d.toLocaleDateString("ar-SA")); })
+              .catch(function(){ showMsg(false, "تعذر حفظ موعد التسليم."); });
+          });
+        });
+        $("ordersBody").querySelectorAll("[data-price]").forEach(function(inp){
+          inp.addEventListener("change", function(){
+            var v = parseFloat(inp.value);
+            if (isNaN(v) || v < 0) return;
+            db.collection("orders").doc(inp.dataset.price)
+              .update({ quotePrice: v })
+              .then(function(){ showMsg(true, "تم تحديد السعر وبيظهر للعميل في طلباته."); })
+              .catch(function(){ showMsg(false, "تعذر حفظ السعر."); });
+          });
+        });
+        $("ordersBody").querySelectorAll("[data-chat]").forEach(function(btn){
+          btn.addEventListener("click", function(){ openChat(btn.dataset.chat, btn.dataset.name); });
+        });
+      }, function(){
+        $("ordersBody").innerHTML =
+          '<tr><td colspan="8" class="muted">تعذر تحميل الطلبات، تأكد من قواعد Firestore.</td></tr>';
+      });
+  }
+
+
+  var chatOrderId = null, unsubChat = null;
+  function openChat(orderId, name){
+    chatOrderId = orderId;
+    $("chatCard").style.display = "block";
+    $("chatTitle").textContent = "💬 محادثة " + (name || "العميل");
+    $("chatCard").scrollIntoView({ behavior: "smooth" });
+    if (unsubChat) unsubChat();
+    unsubChat = db.collection("orders").doc(orderId).collection("messages")
+      .orderBy("createdAt", "asc").onSnapshot(function(snap){
+        var box = $("chatMsgs");
+        if (snap.empty) { box.innerHTML = '<p class="muted" style="text-align:center">لا رسائل بعد، ابدأ أنت 💬</p>'; return; }
+        box.innerHTML = "";
+        snap.forEach(function(doc){
+          var m = doc.data();
+          var mine = m.senderRole === "admin";
+          var div = document.createElement("div");
+          div.style.cssText = "max-width:82%;padding:.65rem 1.05rem;border-radius:18px;line-height:1.7;word-break:break-word;" +
+            (mine ? "align-self:flex-start;background:linear-gradient(120deg,#3b82f6,#8b5cf6);color:#fff"
+                  : "align-self:flex-end;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15)");
+          div.textContent = m.text || "";
+          box.appendChild(div);
+        });
+        box.scrollTop = box.scrollHeight;
+      }, function(){ showMsg(false, "تعذر تحميل المحادثة."); });
+  }
+  $("chatForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    if (!chatOrderId || !auth.currentUser) return;
+    var input = $("chatInput"), text = input.value.trim();
+    if (!text) return;
+    input.disabled = true;
+    db.collection("orders").doc(chatOrderId).collection("messages").add({
+      text: text,
+      senderId: auth.currentUser.uid,
+      senderRole: "admin",
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    }).then(function(){ input.value = ""; })
+      .catch(function(){ showMsg(false, "تعذر إرسال الرسالة."); })
+      .finally(function(){ input.disabled = false; input.focus(); });
+  });
+
+  function loadSettings(){
+    db.collection("settings").doc("site").get().then(function(snap){
+      if (!snap.exists) return;
+      var s = snap.data() || {};
+      $("sTitle").value = s.heroTitle || "";
+      $("sDesc").value = s.heroDesc || "";
+      $("sWhatsapp").value = s.whatsapp || "";
+      $("sAnnouncement").value = s.announcement || "";
+    }).catch(function(){});
+  }
+
+  $("settingsForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    db.collection("settings").doc("site").set({
+      heroTitle: $("sTitle").value.trim(),
+      heroDesc: $("sDesc").value.trim(),
+      whatsapp: $("sWhatsapp").value.replace(/[^0-9]/g, ""),
+      announcement: $("sAnnouncement").value.trim()
+    }, { merge: true })
+      .then(function(){ showMsg(true, "تم حفظ محتوى الموقع، وبيظهر للزوار فورًا."); })
+      .catch(function(){ showMsg(false, "تعذر حفظ المحتوى."); });
+  });
+})();
+</script>
+<script>
+(function(){
+  document.querySelectorAll("#adminTabs button").forEach(function(b){
+    b.addEventListener("click",function(){
+      document.querySelectorAll("#adminTabs button").forEach(function(x){x.classList.toggle("on",x===b);});
+      document.querySelectorAll("[data-apane]").forEach(function(el){
+        if(el.id==="chatCard"){ if(b.dataset.atab!=="orders") el.style.display="none"; return; }
+        el.style.display = el.dataset.apane===b.dataset.atab ? "" : "none";
+      });
+    });
+  });
+  function loadCustomers(){
+    if(!window.firebase || !window.MASHROAK_FIREBASE_CONFIG) return;
+    try{
+      var db=firebase.firestore();
+      db.collection("customers").orderBy("createdAt","desc").onSnapshot(function(snap){
+        var tb=document.getElementById("customersBody"); if(!tb) return;
+        if(snap.empty){ tb.innerHTML='<tr><td colspan="4" class="muted">لا عملاء مسجلين بعد</td></tr>'; return; }
+        tb.innerHTML="";
+        snap.forEach(function(doc){
+          var c=doc.data()||{}; var tr=document.createElement("tr");
+          var d=c.createdAt&&c.createdAt.toDate?c.createdAt.toDate().toLocaleDateString("ar-SA"):"—";
+          [c.name||"—",c.phone||"—",c.email||"—",d].forEach(function(v){var td=document.createElement("td");td.textContent=v;tr.appendChild(td);});
+          tb.appendChild(tr);
+        });
+      },function(){});
+    }catch(e){}
+  }
+  if(window.firebase && firebase.auth) firebase.auth().onAuthStateChanged(function(u){ if(u) loadCustomers(); });
+})();
+</script>
+<script>
+(function(){
+  var f=document.getElementById("notifyForm"); if(!f) return;
+  f.addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var t=document.getElementById("nTitle").value.trim(), b=document.getElementById("nBody").value.trim();
+    var m=document.getElementById("notifyMsg");
+    firebase.firestore().collection("notifications").add({
+      title:t, body:b, createdAt:firebase.firestore.FieldValue.serverTimestamp()
+    }).then(function(){ m.textContent="تم إرسال الإشعار للعملاء 🔔"; m.className="msg ok"; f.reset(); })
+    .catch(function(){ m.textContent="تعذّر الإرسال، تأكد أنك مسجل دخول الإدارة."; m.className="msg err"; });
+  });
+})();
+</script>
+</body>
+</html>
