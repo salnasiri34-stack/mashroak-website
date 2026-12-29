@@ -10,11 +10,11 @@ service cloud.firestore {
     }
 
     match /orders/{orderId} {
-      // إنشاء الطلب يتطلب تسجيل دخول العميل، ويُربط الطلب بحسابه.
-      allow create: if request.auth != null
+      // إنشاء الطلب متاح للجميع دون أي عوائق، ويُربط بحساب العميل إن كان مسجلًا.
+      allow create: if true
         && request.resource.data.keys().hasOnly(
           ['name','phone','type','features','details','status','createdAt','customerId','customerEmail'])
-        && request.resource.data.customerId == request.auth.uid
+        && ((request.auth != null && request.resource.data.customerId == request.auth.uid) || (request.auth == null && request.resource.data.customerId == 'guest'))
         && request.resource.data.customerEmail is string
         && request.resource.data.customerEmail.size() <= 120
         && request.resource.data.name is string
