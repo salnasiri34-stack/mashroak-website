@@ -220,8 +220,8 @@ window.addEventListener("load",function(){top();setTimeout(top,60);setTimeout(to
 <script>
 (function(){
   var el=document.getElementById('intro');
-  if(localStorage.getItem('mashroak-intro')){ el.remove(); return; }
-  localStorage.setItem('mashroak-intro','1');
+  if(sessionStorage.getItem('mashroak-intro')){ el.remove(); return; }
+  sessionStorage.setItem('mashroak-intro','1');
   function close(){ el.style.opacity='0'; setTimeout(function(){ el.remove(); },720); }
   el.addEventListener('click',close);
   var cv=document.getElementById('introParticles'),ctx=cv.getContext('2d');
