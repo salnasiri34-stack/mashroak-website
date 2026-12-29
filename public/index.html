@@ -191,7 +191,75 @@ html,body{overflow-x:hidden;width:100%}
 body{padding-bottom:96px}
 .float-wa{bottom:104px !important}
 </style>
-<link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="مشروعك"><link rel="apple-touch-icon" href="logo-light.png"><meta name="description" content="مشروعك | Mashroak — نبني موقعك وكل ما يحتاجه مشروعك الرقمي: مواقع، متاجر، منيو باركود، صفحات هبوط، فيديوهات إعلانية."><meta property="og:title" content="مشروعك | Mashroak"><meta property="og:description" content="مشروعك يستاهل موقعًا يليق بطموحك"><meta property="og:image" content="https://satr-d9bd7.web.app/logo-light.png"><meta property="og:url" content="https://satr-d9bd7.web.app"><meta name="twitter:card" content="summary_large_image"></head>
+<link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="مشروعك"><link rel="apple-touch-icon" href="logo-light.png"><meta name="description" content="مشروعك | Mashroak — نبني موقعك وكل ما يحتاجه مشروعك الرقمي: مواقع، متاجر، منيو باركود، صفحات هبوط، فيديوهات إعلانية."><meta property="og:title" content="مشروعك | Mashroak"><meta property="og:description" content="مشروعك يستاهل موقعًا يليق بطموحك"><meta property="og:image" content="https://satr-d9bd7.web.app/logo-light.png"><meta property="og:url" content="https://satr-d9bd7.web.app"><meta name="twitter:card" content="summary_large_image">
+<style id="gemini-v2">
+/* Gemini frontend design pass: one accent, 3 body sizes, no decorative clutter, brisk motion */
+:root{--bg:#070b14;--bg2:#0b1120;--ink:#f5f7fc;--muted:#aab3c5;--accent:#7c5cff;--violet:#7c5cff;--blue:#2f6bff;--cyan:#38bdf8;--pink:#e85d9e;--line:rgba(255,255,255,.11);--glass:rgba(255,255,255,.04);--text-heading:clamp(2rem,4.6vw,3rem);--text-body:1.06rem;--text-sm:.94rem}
+body{font-size:var(--text-body);line-height:1.8;background:var(--bg)}
+.aurora{background:radial-gradient(1000px 560px at 85% -10%,rgba(124,92,255,.20),transparent 60%),radial-gradient(800px 480px at 5% 8%,rgba(47,107,255,.14),transparent 60%),var(--bg)}
+.aurora::before,.aurora::after{display:none}
+.grid-bg{opacity:.45}
+.kicker,.badge{display:none!important}
+header{background:rgba(7,11,20,.82)}
+.nav{max-width:1240px;padding:.7rem 1.2rem;flex-wrap:nowrap}
+.logo{font-size:1.65rem;letter-spacing:0}
+.logo-wrap img{width:46px;height:46px;animation:none}
+.logo small{letter-spacing:2.5px}
+.tabbar{top:67px;gap:.3rem;padding:.55rem .8rem;background:rgba(7,11,20,.85)}
+.tabbar button{border-radius:12px!important;padding:.7rem 1.35rem!important;font-size:1rem!important;transition:background-color .2s ease-out,color .2s ease-out}
+.hero{max-width:1240px;padding:4.6rem 1.2rem 2.6rem}
+.hero h1{font-size:clamp(2.8rem,8vw,6rem);line-height:1.28;margin:0 auto 1.1rem;max-width:1050px}
+.hero p{font-size:1.14rem;max-width:640px;margin-bottom:1.9rem}
+.btn{border-radius:14px!important;padding:1rem 2.3rem!important;transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s ease-out}
+.btn:hover{transform:translateY(-2px)}
+.browser{max-width:1080px;margin-top:3.4rem;border-radius:20px;animation:none;box-shadow:0 32px 80px rgba(0,0,0,.5)}
+.marquee{margin-top:3.4rem}
+section{max-width:1180px;padding:4.4rem 1.2rem 1rem}
+section h2{font-size:var(--text-heading);text-align:start;line-height:1.4}
+.sub{text-align:start;margin-inline:0;font-size:var(--text-body)}
+.card{border-radius:20px;transition:transform .22s cubic-bezier(.22,1,.36,1),border-color .22s ease-out}
+.card:hover{transform:translateY(-4px)}
+.card h3{font-size:1.3rem}
+.card p,.card li{font-size:var(--text-body)}
+.homecard{background:#0c1322!important;border:1px solid var(--line)!important;border-top:3px solid var(--accent)!important;border-radius:20px!important;transition:transform .22s cubic-bezier(.22,1,.36,1)}
+.homecard:hover{transform:translateY(-4px);box-shadow:none}
+.sugg button{animation:none;border-radius:12px;transition:background-color .2s ease-out,color .2s ease-out}
+.chip{border-radius:14px!important;transition:transform .2s cubic-bezier(.22,1,.36,1),background-color .2s ease-out}
+.step{border-radius:20px}
+.step .num::after{display:none}
+.float-wa{animation:none}
+input,select,textarea{border-radius:14px}
+details{border-radius:16px}
+/* Light gallery sections: color-blocking instead of all-dark neon */
+#packages,#how,#quote{width:min(1240px,calc(100% - 2rem));max-width:none;margin:3.2rem auto 0;padding:3.2rem clamp(1.2rem,4vw,3rem) 3.4rem;background:#eef1f8;color:#0b1020;border-radius:28px}
+#packages .sub,#how .sub,#quote .sub{color:#47536b}
+#packages .card{background:#fff;border:1px solid #dbe1ee;color:#0b1020;box-shadow:0 10px 30px rgba(11,16,32,.06)}
+#packages .card p{color:#47536b}
+#packages .card .icon{background:#eef1f8;border:1px solid #dbe1ee;box-shadow:none}
+#packages .card:hover{border-color:var(--accent)}
+#how .step{background:#fff;border:1px solid #dbe1ee;color:#0b1020}
+#how .step p{color:#47536b}
+#how .step .num{box-shadow:none}
+#quote .chip{background:#fff;color:#0b1020;border-color:#cfd7e8}
+#quote .chip.on{background:linear-gradient(120deg,var(--blue),var(--accent));color:#fff;border-color:transparent}
+#quote .chips{justify-content:flex-start;margin-inline:0}
+@media(max-width:760px){
+  .hero{padding:2.8rem 1rem 2rem}
+  .hero h1{font-size:2.35rem!important;line-height:1.45}
+  .hero p{font-size:1.05rem}
+  .hero .cta .btn{width:min(100%,420px);justify-content:center}
+  .browser{margin-top:2.4rem}
+  .browser .body{grid-template-columns:1fr;padding:1.2rem}
+  section{padding:2.6rem 1rem .6rem}
+  section h2{font-size:1.85rem}
+  #packages,#how,#quote{width:calc(100% - 1.2rem);padding:2.2rem 1rem 2.4rem;border-radius:22px;margin-top:2.2rem}
+  .tabbar{top:63px;justify-content:flex-start}
+  .logo{font-size:1.4rem}
+  .logo-wrap img{width:40px;height:40px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
 <body>
 <script>(function(){if("scrollRestoration" in history)history.scrollRestoration="manual";
 if(location.hash)history.replaceState(null,"",location.pathname+location.search);
@@ -265,19 +333,10 @@ window.addEventListener("load",function(){top();setTimeout(top,60);setTimeout(to
 </nav>
 
 <div class="hero" data-pane="home">
-  <img src="logo-light.png" alt="شعار مشروعك" style="width:118px;height:118px;object-fit:contain;margin:0 auto 1.4rem;display:block;filter:drop-shadow(0 18px 44px rgba(99,102,241,.65));animation:floaty 6s ease-in-out infinite">
-  <span class="pill"><span class="dot"></span> متاحين لاستقبال مشاريع جديدة</span>
   <h1 id="heroTitle">نبني موقعك… وكل ما يحتاجه <span class="grad">مشروعك الرقمي</span></h1>
-  <p id="heroDesc">أساسنا تصميم وبرمجة المواقع والمتاجر وواجهات مشاريع التخرج، ونضيف عليها منيو باركود وصفحات هبوط وفيديوهات إعلانية — كلها بتجربة فخمة من أول نظرة، والسعر حسب مميزاتك بالضبط، بدون مفاجآت.</p>
+  <p id="heroDesc">مواقع ومتاجر ومنيو باركود وصفحات هبوط وفيديوهات إعلانية، بتصميم فخم وسعر حسب مميزاتك بالضبط.</p>
   <div class="cta">
     <a class="btn" href="#order">اطلب عرض سعر اليوم 🚀</a>
-    <a class="btn alt" href="#demos">شوف النماذج التجريبية ✨</a>
-  </div>
-  <div class="stats">
-    <div class="stat"><b data-count="3">0</b><span>خدمات متخصصة</span></div>
-    <div class="stat"><b data-count="4">0</b><span>خطوات واضحة للإطلاق</span></div>
-    <div class="stat"><b>24/7</b><span>طلبات تستقبلها بلا توقف</span></div>
-    <div class="stat"><b data-count="100" data-suffix="%">0</b><span>تصميم حسب هويتك</span></div>
   </div>
 
   <div class="browser" aria-hidden="true">
@@ -534,7 +593,7 @@ window.addEventListener("load",function(){top();setTimeout(top,60);setTimeout(to
     <a id="footWa" href="https://wa.me/966500919401" target="_blank" rel="noopener">واتساب</a> ·
     <a href="https://www.tiktok.com/@satr_38" target="_blank" rel="noopener">TikTok ‏@satr_38</a>
   </p>
-  <p style="margin-top:1.1rem;font-size:.9rem">© مشروعك — جميع الحقوق محفوظة</p>
+  <p style="margin-top:1.1rem;font-size:.9rem">© مشروعك — جميع الحقوق محفوظة · نسخة التصميم الجديدة</p>
 </footer>
 <a class="float-wa" id="floatWa" href="https://wa.me/966500919401" target="_blank" rel="noopener" aria-label="واتساب">💬</a>
 
