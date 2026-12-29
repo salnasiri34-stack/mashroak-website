@@ -154,7 +154,7 @@ section[id]{scroll-margin-top:90px}.bottomnav a{-webkit-tap-highlight-color:tran
 body{padding-bottom:96px}
 .float-wa{bottom:104px !important}
 </style>
-</head>
+<link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="مشروعك"><link rel="apple-touch-icon" href="logo-light.png"></head>
 <body>
 <script>(function(){if("scrollRestoration" in history)history.scrollRestoration="manual";
 if(location.hash)history.replaceState(null,"",location.pathname+location.search);
@@ -168,6 +168,12 @@ window.addEventListener("load",function(){top();setTimeout(top,60);setTimeout(to
 <div class="aurora"></div>
 <div class="grid-bg"></div>
 <div class="topbar" id="topbar"></div>
+<div id="installTip" style="display:none;position:relative;z-index:60;margin:.7rem auto 0;max-width:860px;padding:.8rem 1.1rem;border-radius:16px;background:linear-gradient(120deg,rgba(59,130,246,.22),rgba(236,72,153,.18));border:1px solid rgba(255,255,255,.16);text-align:center;font-weight:700;line-height:1.9">
+  📱 الأفضل لك تثبّت مشروعك على شاشتك الرئيسية: توصلك إشعارات حالة طلبك وتفتحه كتطبيق بضغطة.
+  <span style="display:block;font-weight:600;color:#c7c9e0;font-size:.92rem">آيفون: زر المشاركة في Safari ← إضافة إلى الشاشة الرئيسية · أندرويد: قائمة المتصفح ← تثبيت التطبيق. التثبيت اختياري وتقدر تكمل طلبك بدونه.</span>
+  <button type="button" onclick="document.getElementById('installTip').style.display='none';localStorage.setItem('mashroak-install-tip','1')" style="position:absolute;inset-inline-end:.6rem;top:.45rem;background:none;border:none;color:#fff;font-size:1.1rem;cursor:pointer">✕</button>
+</div>
+<script>if(!localStorage.getItem('mashroak-install-tip'))document.getElementById('installTip').style.display='block';</script>
 <header>
   <div class="nav">
     <div class="logo-wrap"><img src="logo-light.png" alt="شعار مشروعك"><div class="logo">مشروعك<small>MASHROAK STUDIO</small></div></div>
@@ -375,6 +381,7 @@ window.addEventListener("load",function(){top();setTimeout(top,60);setTimeout(to
     </label>
     <div class="msg" id="formMsg"></div>
     <button class="btn" type="submit" id="submitBtn" style="justify-content:center">أرسل الطلب 🚀</button>
+    <button class="btn alt" type="button" onclick="enableMashroakNotifications()" style="justify-content:center">فعّل إشعارات حالة طلبك 🔔</button>
     <button class="btn wa" type="button" id="waBtn" style="justify-content:center">أو اطلب عبر واتساب مباشرة 💬</button>
   </form>
 </section>
@@ -705,5 +712,39 @@ window.addEventListener("load",function(){top();setTimeout(top,60);setTimeout(to
     });
   })();
 </script>
+<script>
+(function(){
+  function listen(){
+    if(!window.firebase||!firebase.auth) return;
+    firebase.auth().onAuthStateChanged(function(u){
+      if(!u) return;
+      var first=true;
+      firebase.firestore().collection("notifications").orderBy("createdAt","desc").limit(5)
+      .onSnapshot(function(snap){
+        if(first){ first=false; return; }
+        snap.docChanges().forEach(function(ch){
+          if(ch.type!=="added") return;
+          var n=ch.doc.data()||{};
+          if("Notification" in window && Notification.permission==="granted"){
+            try{ new Notification(n.title||"مشروعك",{body:n.body||"",icon:"logo-light.png"}); }catch(e){}
+          }
+        });
+      },function(){});
+    });
+  }
+  window.enableMashroakNotifications=function(){
+    if(!("Notification" in window)){
+      var ios=/iPhone|iPad/.test(navigator.userAgent);
+      alert(ios ? "على آيفون: اضغط زر المشاركة في Safari ثم «إضافة إلى الشاشة الرئيسية»، وافتح مشروعك من الأيقونة وفعّل الإشعارات 🔔" : "متصفحك لا يدعم الإشعارات.");
+      return;
+    }
+    Notification.requestPermission().then(function(p){
+      alert(p==="granted" ? "تم تفعيل الإشعارات 🔔 بيوصلك جديد مشروعك وحالة طلبك." : "ما فعّلت الإشعارات، تقدر تفعّلها من إعدادات المتصفح.");
+    });
+  };
+  listen();
+})();
+</script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
 </body>
 </html>
