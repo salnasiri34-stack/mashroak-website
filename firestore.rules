@@ -1,0 +1,87 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // الإدارة مقصورة على بريد المدير الموثّق فقط.
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'salnasiri34@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    match /orders/{orderId} {
+      // إنشاء الطلب يتطلب تسجيل دخول العميل، ويُربط الطلب بحسابه.
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(
+          ['name','phone','type','features','details','status','createdAt','customerId','customerEmail'])
+        && request.resource.data.customerId == request.auth.uid
+        && request.resource.data.customerEmail is string
+        && request.resource.data.customerEmail.size() <= 120
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 80
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() >= 7
+        && request.resource.data.phone.size() <= 20
+        && request.resource.data.type is string
+        && request.resource.data.type.size() <= 40
+        && request.resource.data.features is list
+        && request.resource.data.features.size() <= 20
+        && request.resource.data.details is string
+        && request.resource.data.details.size() <= 2000
+        && request.resource.data.status == 'new'
+        && request.resource.data.createdAt == request.time;
+
+      // القراءة: المدير، أو صاحب الطلب فقط.
+      allow read: if isAdmin()
+        || (request.auth != null && resource.data.customerId == request.auth.uid);
+
+      // التعديل والحذف للمدير فقط، بحقول وحالات معروفة،
+      // ويشمل تحديد موعد التسليم المتوقع.
+      allow update: if isAdmin()
+        && request.resource.data.keys().hasOnly(
+          ['name','phone','type','features','details','status','createdAt','customerId','customerEmail','expectedDelivery','quotePrice'])
+        && request.resource.data.status in ['new','progress','done','cancelled'];
+      allow delete: if isAdmin();
+
+      // محادثة داخل الطلب بين العميل وفريق سَطر.
+      match /messages/{messageId} {
+        function orderOwner() {
+          return get(/databases/$(database)/documents/orders/$(orderId)).data.customerId;
+        }
+        allow read: if isAdmin()
+          || (request.auth != null && orderOwner() == request.auth.uid);
+        allow create: if request.resource.data.keys().hasOnly(
+            ['text','senderId','senderRole','createdAt'])
+          && request.resource.data.text is string
+          && request.resource.data.text.size() >= 1
+          && request.resource.data.text.size() <= 1000
+          && request.resource.data.createdAt == request.time
+          && (
+            (isAdmin()
+              && request.resource.data.senderId == request.auth.uid
+              && request.resource.data.senderRole == 'admin')
+            ||
+            (request.auth != null
+              && orderOwner() == request.auth.uid
+              && request.resource.data.senderId == request.auth.uid
+              && request.resource.data.senderRole == 'customer')
+          );
+        allow update, delete: if isAdmin();
+      }
+    }
+
+    // إعدادات الموقع: قراءة عامة، وكتابة للمدير بحقول معروفة فقط.
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if isAdmin()
+        && request.resource.data.keys().hasOnly(
+          ['heroTitle','heroDesc','whatsapp','announcement']);
+    }
+
+    // كل ما عدا ذلك مرفوض افتراضيًا.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
