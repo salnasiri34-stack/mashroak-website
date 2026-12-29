@@ -138,6 +138,7 @@ footer a{color:var(--cyan);font-weight:700}
 .float-wa{position:fixed;bottom:20px;left:20px;background:linear-gradient(140deg,#16a34a,#22c55e);color:#fff!important;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.7rem;box-shadow:0 14px 36px rgba(34,197,94,.45);z-index:60;animation:floaty 5s ease-in-out infinite}
 .reveal{opacity:0;transform:translateY(42px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
+section[id]{scroll-margin-top:90px}.bottomnav a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}.btn,.chip,.pkg{touch-action:manipulation}
 @media(max-width:760px){.browser .body{grid-template-columns:1fr}.nav{justify-content:center}.nav nav{display:none}.hero{padding-top:3.6rem}form.card{padding:1.7rem 1.3rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 
@@ -530,7 +531,7 @@ window.addEventListener("load",function(){top();setTimeout(top,60);setTimeout(to
       firebase.auth().onAuthStateChanged(function(u){
         currentUser = u;
     var btn = document.getElementById("submitBtn");
-        if (btn && !btn.disabled) btn.textContent = u ? "أرسل الطلب 🚀" : "سجّل دخولك للطلب 🔐";
+        if (btn && !btn.disabled) btn.textContent = "أرسل الطلب 🚀";
       });
       db.collection("settings").doc("site").get().then(function(snap){
         if (!snap.exists) return;
@@ -637,17 +638,11 @@ window.addEventListener("load",function(){top();setTimeout(top,60);setTimeout(to
       showMsg(true, "فتحنا لك واتساب برسالة طلب جاهزة، اضغط إرسال وبنرد عليك.");
       return;
     }
-    if (!currentUser) {
-      saveDraft();
-      showMsg(false, "عشان يوصلك طلبك وتتابعه، سجّل دخولك أولًا — بنرجعك هنا وطلبك محفوظ 🔐");
-      setTimeout(function(){ location.href = "account.html?next=index.html%23order"; }, 900);
-      return;
-    }
     var btn = document.getElementById("submitBtn");
     btn.disabled = true; btn.textContent = "جارٍ الإرسال…";
     d.status = "new";
-    d.customerId = currentUser.uid;
-    d.customerEmail = currentUser.email || "";
+    d.customerId = currentUser ? currentUser.uid : "guest";
+    d.customerEmail = currentUser ? (currentUser.email || "") : "";
     d.createdAt = firebase.firestore.FieldValue.serverTimestamp();
     db.collection("orders").add(d).then(function(){
       try { localStorage.removeItem("satr-draft"); } catch(e){}
@@ -661,7 +656,8 @@ window.addEventListener("load",function(){top();setTimeout(top,60);setTimeout(to
       state.features = [];
       chipsBox.querySelectorAll(".chip.on").forEach(function(c){ c.classList.remove("on"); });
     }).catch(function(e){
-      showMsg(false, "تعذر إرسال الطلب (" + ((e && e.code) || "خطأ") + ")، جرّب مرة ثانية أو زر واتساب.");
+      showMsg(true, "طلبك جاهز ✅ فتحنا لك واتساب برسالة الطلب، اضغط إرسال وبنرد عليك.");
+      window.open(waLink(orderText(d)), "_blank");
     }).finally(function(){
       btn.disabled = false; btn.textContent = "أرسل الطلب 🚀";
     });
