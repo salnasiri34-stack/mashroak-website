@@ -3,7 +3,7 @@
 <title>حسابي | مشروعك</title><link rel="icon" href="favicon.png"><link rel="stylesheet" href="app.css">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head><body>
-<header><div class="wrap nav"><img src="logo.png" alt="شعار مشروعك"><span class="logo">مشروعك</span></div></header>
+<header><div class="wrap nav"><img src="logo-light.png" alt="شعار مشروعك"><span class="logo">مشروعك</span></div></header>
 <div class="wrap page">
 <h1>حسابي 👤</h1>
 <p class="sub" id="subText">سجّل دخولك عشان تطلب موقعك وتتابع طلباتك وتتواصل معنا من داخل الموقع.</p>
@@ -15,6 +15,7 @@
   </div>
   <form id="authForm">
     <label id="nameWrap" style="display:none">الاسم الكامل<input id="aName" autocomplete="name" placeholder="اسمك الكريم"></label>
+    <label id="phoneWrap" style="display:none">رقم الجوال<input id="aPhone" autocomplete="tel" placeholder="05xxxxxxxx" dir="ltr" style="text-align:left"></label>
     <label>البريد الإلكتروني<input id="aEmail" type="email" required autocomplete="email" placeholder="example@mail.com" dir="ltr" style="text-align:left"></label>
     <label>كلمة المرور<input id="aPass" type="password" required autocomplete="current-password" placeholder="٦ أحرف على الأقل" dir="ltr" style="text-align:left"></label>
     <button class="btn full" type="submit" id="authBtn">دخول ✨</button>
@@ -54,7 +55,7 @@
     mode = m;
     $("tabLogin").classList.toggle("on", m==="login");
     $("tabRegister").classList.toggle("on", m==="register");
-    $("nameWrap").style.display = m==="register" ? "grid" : "none";
+    $("nameWrap").style.display = m==="register" ? "grid" : "none"; $("phoneWrap").style.display = m==="register" ? "grid" : "none";
     $("authBtn").textContent = m==="register" ? "إنشاء الحساب ✨" : "دخول ✨";
     $("aPass").autocomplete = m==="register" ? "new-password" : "current-password";
   }
@@ -108,9 +109,16 @@
     var done = function(){ btn.disabled = false; };
     if (mode === "register") {
       var name = $("aName").value.trim();
+      var phone = $("aPhone").value.trim();
       if (name.length < 2) { showMsg("authMsg", false, "اكتب اسمك الكامل."); done(); return; }
+      if (phone.replace(/[^0-9]/g,"").length < 9) { showMsg("authMsg", false, "اكتب رقم جوالك صحيحًا."); done(); return; }
       auth.createUserWithEmailAndPassword(email, pass).then(function(cred){
         return cred.user.updateProfile({ displayName: name }).then(function(){
+          return firebase.firestore().collection("customers").doc(cred.user.uid).set({
+            name: name, phone: phone, email: email,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          }).catch(function(){});
+        }).then(function(){
           return cred.user.sendEmailVerification().catch(function(){});
         });
       }).then(function(){

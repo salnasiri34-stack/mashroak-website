@@ -139,6 +139,11 @@ footer a{color:var(--cyan);font-weight:700}
 .reveal{opacity:0;transform:translateY(42px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
 section[id]{scroll-margin-top:90px}.bottomnav a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}.btn,.chip,.pkg{touch-action:manipulation}
+.tabbar{position:sticky;top:76px;z-index:49;display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;padding:.7rem 1rem;background:rgba(5,5,15,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.tabbar button{font-family:inherit;font-weight:800;font-size:.95rem;color:var(--muted);background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:.55rem 1.3rem;cursor:pointer;transition:.25s}
+.tabbar button.on{color:#fff;background:linear-gradient(120deg,var(--blue),var(--violet),var(--pink));border-color:transparent;box-shadow:0 8px 26px rgba(139,92,246,.45)}
+[data-pane]{display:none}[data-pane].show{display:block;animation:rise .5s ease both}
+@media(max-width:760px){.tabbar{top:118px}.tabbar button{padding:.5rem .9rem;font-size:.88rem}}
 @media(max-width:760px){.browser .body{grid-template-columns:1fr}.nav{justify-content:center}.nav nav{display:none}.hero{padding-top:3.6rem}form.card{padding:1.7rem 1.3rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 
@@ -165,7 +170,7 @@ window.addEventListener("load",function(){top();setTimeout(top,60);setTimeout(to
 <div class="topbar" id="topbar"></div>
 <header>
   <div class="nav">
-    <div class="logo-wrap"><img src="logo.png" alt="شعار مشروعك"><div class="logo">مشروعك<small>MASHROAK STUDIO</small></div></div>
+    <div class="logo-wrap"><img src="logo-light.png" alt="شعار مشروعك"><div class="logo">مشروعك<small>MASHROAK STUDIO</small></div></div>
     <nav>
       <a href="#services">خدماتنا</a>
       <a href="#demos">النماذج</a>
@@ -176,9 +181,15 @@ window.addEventListener("load",function(){top();setTimeout(top,60);setTimeout(to
     <a class="btn" href="#order">ابدأ مشروعك ⚡</a>
   </div>
 </header>
+<nav class="tabbar" id="tabbar">
+  <button type="button" data-tab="home" class="on">🏠 الرئيسية</button>
+  <button type="button" data-tab="packages">📦 الباقات والمميزات</button>
+  <button type="button" data-tab="demos">✨ النماذج</button>
+  <button type="button" data-tab="order">🛒 السلة والطلب</button>
+</nav>
 
-<div class="hero">
-  <img src="logo.png" alt="شعار مشروعك" style="width:118px;height:118px;object-fit:contain;margin:0 auto 1.4rem;display:block;filter:drop-shadow(0 18px 44px rgba(99,102,241,.65));animation:floaty 6s ease-in-out infinite">
+<div class="hero" data-pane="home">
+  <img src="logo-light.png" alt="شعار مشروعك" style="width:118px;height:118px;object-fit:contain;margin:0 auto 1.4rem;display:block;filter:drop-shadow(0 18px 44px rgba(99,102,241,.65));animation:floaty 6s ease-in-out infinite">
   <span class="pill"><span class="dot"></span> متاحين لاستقبال مشاريع جديدة</span>
   <h1 id="heroTitle">نبني موقعك… وكل ما يحتاجه <span class="grad">مشروعك الرقمي</span></h1>
   <p id="heroDesc">أساسنا تصميم وبرمجة المواقع والمتاجر وواجهات مشاريع التخرج، ونضيف عليها منيو باركود وصفحات هبوط وفيديوهات إعلانية — كلها بتجربة فخمة من أول نظرة، والسعر حسب مميزاتك بالضبط، بدون مفاجآت.</p>
@@ -209,9 +220,9 @@ window.addEventListener("load",function(){top();setTimeout(top,60);setTimeout(to
   </div>
 </div>
 
-<div class="marquee" aria-hidden="true"><div class="track" id="marqueeTrack"></div></div>
+<div class="marquee" data-pane="home" aria-hidden="true"><div class="track" id="marqueeTrack"></div></div>
 
-<section id="packages">
+<section id="packages" data-pane="packages">
   <div class="kicker reveal">✦ اختر باقتك ✦</div>
   <h2 class="reveal">ابدأ بضغطة <span>وحدة</span></h2>
   <p class="sub reveal">اختر نوع موقعك، وبعدها أضف المميزات اللي تبغاها للسلة تحت 🛒</p>
@@ -227,7 +238,7 @@ window.addEventListener("load",function(){top();setTimeout(top,60);setTimeout(to
   </div>
 </section>
 
-<section id="services">
+<section id="services" data-pane="home">
   <div class="kicker reveal">✦ خدماتنا ✦</div>
   <h2 class="reveal">وش يسوي <span>مشروعك؟</span></h2>
   <p class="sub reveal">خدمات رقمية متكاملة، وكل خدمة تُفصَّل على مقاس مشروعك وهويتك بالضبط</p>
@@ -241,7 +252,7 @@ window.addEventListener("load",function(){top();setTimeout(top,60);setTimeout(to
   </div>
 </section>
 
-<section id="demos">
+<section id="demos" data-pane="demos">
   <div class="kicker reveal">✦ معرض الإمكانيات ✦</div>
   <h2 class="reveal">نماذج <span>تجريبية</span></h2>
   <p class="sub reveal">نماذج بنيناها لعرض إمكانياتنا بأسماء افتراضية — ليست أعمال عملاء، وموقعك سيكون أجمل لأنه مصمم لك</p>
@@ -258,7 +269,7 @@ window.addEventListener("load",function(){top();setTimeout(top,60);setTimeout(to
   </div>
 </section>
 
-<section id="how">
+<section id="how" data-pane="home">
   <div class="kicker reveal">✦ رحلتك معنا ✦</div>
   <h2 class="reveal">كيف <span>نعمل؟</span></h2>
   <p class="sub reveal">أربع خطوات واضحة من أول رسالة إلى لحظة الإطلاق</p>
@@ -270,7 +281,7 @@ window.addEventListener("load",function(){top();setTimeout(top,60);setTimeout(to
   </div>
 </section>
 
-<section id="preview">
+<section id="preview" data-pane="demos">
   <div class="kicker reveal">✦ جرّب بنفسك ✦</div>
   <h2 class="reveal">شوف موقعك <span>قبل ما تطلب</span></h2>
   <p class="sub reveal">اكتب اسم مشروعك واختر لونك، وشوف شكله مباشرة:</p>
@@ -308,14 +319,14 @@ window.addEventListener("load",function(){top();setTimeout(top,60);setTimeout(to
   </div>
 </section>
 
-<section id="quote">
+<section id="quote" data-pane="packages">
   <div class="kicker reveal">✦ صمّم باقتك ✦</div>
   <h2 class="reveal">كم يكلف <span>موقعك؟</span></h2>
   <p class="sub reveal">السعر يعتمد على المميزات، مو رقم واحد للجميع. اختر اللي تحتاجه وسنجهز طلبك:</p>
   <div class="chips reveal" id="featureChips"></div>
 </section>
 
-<section id="order">
+<section id="order" data-pane="order">
   <div class="kicker reveal">✦ ابدأ الآن ✦</div>
   <h2 class="reveal">سلة الطلب <span>وإتمامها</span></h2>
   <p class="sub reveal">عبّي النموذج وبنرد عليك بعرض سعر حسب مميزاتك</p>
@@ -368,7 +379,7 @@ window.addEventListener("load",function(){top();setTimeout(top,60);setTimeout(to
   </form>
 </section>
 
-<section id="faq">
+<section id="faq" data-pane="home">
   <div class="kicker reveal">✦ قبل ما تبدأ ✦</div>
   <h2 class="reveal">الأسئلة <span>الشائعة</span></h2>
   <p class="sub reveal">كل ما تحتاج تعرفه قبل ما تبدأ</p>
@@ -382,14 +393,14 @@ window.addEventListener("load",function(){top();setTimeout(top,60);setTimeout(to
     <p>عبّي نموذج الطلب في هذه الصفحة، أو راسلنا واتساب، أو عبر رسائل TikTok الخاصة، وسنرد عليك بعرض سعر.</p></details>
 </section>
 
-<div class="cta-band reveal"><div class="inner">
+<div class="cta-band reveal" data-pane="home"><div class="inner">
   <h2>فكرتك تستاهل موقعًا يبهر من أول نظرة ✨</h2>
   <p>أرسل طلبك الحين، وخلّنا نحوّل فكرتك إلى حضور رقمي فخم يليق باسمك.</p>
   <a class="btn" href="#order">ابدأ الآن مع مشروعك ⚡</a>
 </div></div>
 
 <footer>
-  <img src="logo.png" alt="شعار مشروعك" style="width:92px;height:92px;object-fit:contain;filter:drop-shadow(0 12px 30px rgba(99,102,241,.5))">
+  <img src="logo-light.png" alt="شعار مشروعك" style="width:92px;height:92px;object-fit:contain;filter:drop-shadow(0 12px 30px rgba(99,102,241,.5))">
   <div class="logo">مشروعك</div>
   <p>نحوّل فكرتك لموقع متكامل ⚡</p>
   <p style="margin-top:.6rem">
@@ -531,7 +542,7 @@ window.addEventListener("load",function(){top();setTimeout(top,60);setTimeout(to
       firebase.auth().onAuthStateChanged(function(u){
         currentUser = u;
     var btn = document.getElementById("submitBtn");
-        if (btn && !btn.disabled) btn.textContent = "أرسل الطلب 🚀";
+        if (btn && !btn.disabled) btn.textContent = u ? "أرسل الطلب 🚀" : "سجّل دخولك لإتمام الطلب 🔐";
       });
       db.collection("settings").doc("site").get().then(function(snap){
         if (!snap.exists) return;
@@ -638,11 +649,17 @@ window.addEventListener("load",function(){top();setTimeout(top,60);setTimeout(to
       showMsg(true, "فتحنا لك واتساب برسالة طلب جاهزة، اضغط إرسال وبنرد عليك.");
       return;
     }
+    if (!currentUser) {
+      saveDraft();
+      showMsg(false, "عشان تتابع طلبك من خانة الطلبات، سجّل دخولك أولًا — طلبك محفوظ وبنرجعك هنا 🔐");
+      setTimeout(function(){ location.href = "account.html?next=index.html%23order"; }, 900);
+      return;
+    }
     var btn = document.getElementById("submitBtn");
     btn.disabled = true; btn.textContent = "جارٍ الإرسال…";
     d.status = "new";
-    d.customerId = currentUser ? currentUser.uid : "guest";
-    d.customerEmail = currentUser ? (currentUser.email || "") : "";
+    d.customerId = currentUser.uid;
+    d.customerEmail = currentUser.email || "";
     d.createdAt = firebase.firestore.FieldValue.serverTimestamp();
     db.collection("orders").add(d).then(function(){
       try { localStorage.removeItem("satr-draft"); } catch(e){}
